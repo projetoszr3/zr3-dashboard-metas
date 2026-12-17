@@ -1,0 +1,1626 @@
+{
+ "exportedAt": "2026-12-17T19:02-03:00",
+ "metas": {
+  "m01": {
+   "ativ": "a34",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-01-31"
+  },
+  "m09": {
+   "ativ": "a32",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-02-28"
+  },
+  "m10": {
+   "ativ": "a09",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-02-28"
+  },
+  "m101": {
+   "ativ": "a30",
+   "cod": "P17?",
+   "emp": "Nemus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m102": {
+   "ativ": "a34",
+   "cod": "P18?",
+   "emp": "Pomerode",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m103": {
+   "ativ": "a37",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m104": {
+   "ativ": "a18",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m105": {
+   "ativ": "a13",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m112": {
+   "ativ": "a41",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-04-30"
+  },
+  "m113": {
+   "ativ": "a38",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-06-29"
+  },
+  "m114": {
+   "ativ": "a39",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-06-29"
+  },
+  "m115": {
+   "ativ": "a03",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-08-30"
+  },
+  "m116": {
+   "ativ": "a10",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m117": {
+   "ativ": "a38",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m118": {
+   "ativ": "a42",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m119": {
+   "ativ": "a43",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-12-30"
+  },
+  "m18": {
+   "ativ": "a33",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-03-30"
+  },
+  "m19": {
+   "ativ": "a29",
+   "cod": "P17?",
+   "emp": "Nemus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-03-30"
+  },
+  "m27": {
+   "ativ": "a34",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-04-30"
+  },
+  "m28": {
+   "ativ": "a31",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-04-30"
+  },
+  "m29": {
+   "ativ": "a22",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-04-30"
+  },
+  "m37": {
+   "ativ": "a26",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-05-30"
+  },
+  "m38": {
+   "ativ": "a09",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-05-30"
+  },
+  "m39": {
+   "ativ": "a32",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-05-31"
+  },
+  "m40": {
+   "ativ": "a24",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-05-31"
+  },
+  "m48": {
+   "ativ": "a16",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-06-29"
+  },
+  "m49": {
+   "ativ": "a12",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-06-29"
+  },
+  "m50": {
+   "ativ": "a23",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-06-29"
+  },
+  "m51": {
+   "ativ": "a36",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-06-29"
+  },
+  "m60": {
+   "ativ": "a33",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-07-31"
+  },
+  "m69": {
+   "ativ": "a27",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-08-30"
+  },
+  "m77": {
+   "ativ": "a24",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-09-29"
+  },
+  "m78": {
+   "ativ": "a31",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-09-29"
+  },
+  "m86": {
+   "ativ": "a28",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-10-30"
+  },
+  "m93": {
+   "ativ": "a23",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-11-30"
+  },
+  "m94": {
+   "ativ": "a06",
+   "cod": "P16",
+   "emp": "Trivium",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2027-11-30"
+  },
+  "n01": {
+   "ano": 2026,
+   "ativ": "b12",
+   "cod": "P10",
+   "emp": "Residencial Haia",
+   "est": "",
+   "fim": "2026-04-30",
+   "obs": "",
+   "prazo": "2025-12-31",
+   "pts": "",
+   "vale": "0"
+  },
+  "n02": {
+   "ano": 2026,
+   "ativ": "b01",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "2026-03-02",
+   "obs": "",
+   "prazo": "2026-02-15",
+   "pts": "",
+   "vale": ""
+  },
+  "n03": {
+   "ano": 2026,
+   "ativ": "b09",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "2026-05-12",
+   "obs": "",
+   "prazo": "2026-02-15",
+   "pts": "",
+   "vale": ""
+  },
+  "n04": {
+   "ano": 2026,
+   "ativ": "b11",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "2026-05-12",
+   "obs": "",
+   "prazo": "2026-02-15",
+   "pts": "",
+   "vale": ""
+  },
+  "n05": {
+   "ano": 2026,
+   "ativ": "b02",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "2026-03-06",
+   "obs": "",
+   "prazo": "2026-02-28",
+   "pts": "",
+   "vale": ""
+  },
+  "n06": {
+   "ano": 2026,
+   "ativ": "b05",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "2026-03-30",
+   "obs": "",
+   "prazo": "2026-02-28",
+   "pts": "",
+   "vale": ""
+  },
+  "n07": {
+   "ano": 2026,
+   "ativ": "b13",
+   "cod": "P12",
+   "emp": "Residencial Drefahl",
+   "est": "",
+   "fim": "2026-03-24",
+   "obs": "",
+   "prazo": "2026-03-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n08": {
+   "ano": 2026,
+   "ativ": "b03",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "2026-03-31",
+   "obs": "",
+   "prazo": "2026-03-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n09": {
+   "ano": 2026,
+   "ativ": "b02",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-03-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n10": {
+   "ano": 2026,
+   "ativ": "b05",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-03-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n11": {
+   "ano": 2026,
+   "ativ": "b14",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-03-31",
+   "obs": "",
+   "prazo": "2026-03-31",
+   "pts": "1.5",
+   "vale": ""
+  },
+  "n12": {
+   "ano": 2026,
+   "ativ": "b15",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-03-31",
+   "obs": "",
+   "prazo": "2026-03-31",
+   "pts": "0.5",
+   "vale": ""
+  },
+  "n13": {
+   "ano": 2026,
+   "ativ": "b16",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-03-31",
+   "obs": "",
+   "prazo": "2026-03-31",
+   "pts": "1",
+   "vale": ""
+  },
+  "n14": {
+   "ano": 2026,
+   "ativ": "b07",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-04-15",
+   "pts": "",
+   "vale": ""
+  },
+  "n15": {
+   "ano": 2026,
+   "ativ": "b04",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "2026-07-21",
+   "obs": "O alvará foi estimado para final de maio, no entanto, houve mudança para \"hotel\" e acabou saindo só dia 21/07",
+   "prazo": "2026-04-30",
+   "pts": "4",
+   "vale": ""
+  },
+  "n16": {
+   "ano": 2026,
+   "ativ": "b03",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "2026-07-20",
+   "obs": "Os projetos foram finalizados em julho, mas como houve mudança de escopo, foi liberada a pontuação completa",
+   "prazo": "2026-04-30",
+   "pts": "2",
+   "vale": ""
+  },
+  "n17": {
+   "ano": 2026,
+   "ativ": "b06",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-05-30",
+   "pts": "",
+   "vale": ""
+  },
+  "n18": {
+   "ano": 2026,
+   "ativ": "b12",
+   "cod": "P12",
+   "emp": "Residencial Drefahl",
+   "est": "",
+   "fim": "2026-08-14",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "",
+   "vale": ""
+  },
+  "n19": {
+   "ano": 2026,
+   "ativ": "b21",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "2026-08-10",
+   "obs": "Foi validado em função da mudança do sistema construtivo",
+   "prazo": "2026-06-30",
+   "pts": "2",
+   "vale": ""
+  },
+  "n20": {
+   "ano": 2026,
+   "ativ": "b03",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "",
+   "vale": ""
+  },
+  "n21": {
+   "ano": 2026,
+   "ativ": "b23",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "2026-08-10",
+   "obs": "Validado em função do ritmo ter sido propositalmente reduzido em função da assinatura da Caixa",
+   "prazo": "2026-06-30",
+   "pts": "2",
+   "vale": ""
+  },
+  "n22": {
+   "ano": 2026,
+   "ativ": "b04",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "",
+   "vale": ""
+  },
+  "n23": {
+   "ano": 2026,
+   "ativ": "b14",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-06-30",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "1.5",
+   "vale": ""
+  },
+  "n24": {
+   "ano": 2026,
+   "ativ": "b15",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-06-30",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "0.5",
+   "vale": ""
+  },
+  "n25": {
+   "ano": 2026,
+   "ativ": "b16",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-06-30",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "1",
+   "vale": ""
+  },
+  "n26": {
+   "ano": 2026,
+   "ativ": "b24",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "",
+   "vale": ""
+  },
+  "n27": {
+   "ano": 2026,
+   "ativ": "b24",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "",
+   "vale": ""
+  },
+  "n28": {
+   "ano": 2026,
+   "ativ": "b25",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-06-30",
+   "pts": "",
+   "vale": ""
+  },
+  "n29": {
+   "ano": 2026,
+   "ativ": "b10",
+   "cod": "P15",
+   "emp": "Studio G8",
+   "est": "",
+   "fim": "2026-08-16",
+   "obs": "Validado em função de ter sido segurado propositalmente",
+   "prazo": "2026-07-01",
+   "pts": "2",
+   "vale": ""
+  },
+  "n30": {
+   "ano": 2026,
+   "ativ": "b08",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-07-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n31": {
+   "ano": 2026,
+   "ativ": "b14",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-09-30",
+   "obs": "",
+   "prazo": "2026-09-30",
+   "pts": "1",
+   "vale": ""
+  },
+  "n32": {
+   "ano": 2026,
+   "ativ": "b15",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-09-30",
+   "obs": "",
+   "prazo": "2026-09-30",
+   "pts": "1",
+   "vale": ""
+  },
+  "n33": {
+   "ano": 2026,
+   "ativ": "b16",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "2026-09-30",
+   "obs": "",
+   "prazo": "2026-09-30",
+   "pts": "1",
+   "vale": ""
+  },
+  "n34": {
+   "ano": 2026,
+   "ativ": "b22",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n35": {
+   "ano": 2026,
+   "ativ": "b21",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n36": {
+   "ano": 2026,
+   "ativ": "b03",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n37": {
+   "ano": 2026,
+   "ativ": "b06",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n38": {
+   "ano": 2026,
+   "ativ": "b14",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n39": {
+   "ano": 2026,
+   "ativ": "b15",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n40": {
+   "ano": 2026,
+   "ativ": "b16",
+   "cod": "P99",
+   "emp": "Qualidade",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n41": {
+   "ano": 2026,
+   "ativ": "b24",
+   "cod": "P11",
+   "emp": "Residencial Artus",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n42": {
+   "ano": 2026,
+   "ativ": "b24",
+   "cod": "P13",
+   "emp": "Residencial Dualité",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  },
+  "n43": {
+   "ano": 2026,
+   "ativ": "b26",
+   "cod": "P14",
+   "emp": "Residencial Otto Boulevard",
+   "est": "",
+   "fim": "",
+   "obs": "",
+   "prazo": "2026-12-31",
+   "pts": "",
+   "vale": ""
+  }
+ },
+ "atividades": {
+  "a01": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 30% de vendas",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a02": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 10 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a03": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 17 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a04": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 40 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a05": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 60 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a06": {
+   "ano": 2027,
+   "completa": 4,
+   "nome": "Assinatura com a CEF",
+   "parcial": 2,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "APROVAÇÃO CAIXA ECONÔNICA FEDERAL (CRÉDITO ASSOCIATIVO)"
+  },
+  "a07": {
+   "ano": 2027,
+   "completa": 4,
+   "nome": "Atingimento da demanda mínima",
+   "parcial": 2,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a08": {
+   "ano": 2027,
+   "completa": 1,
+   "nome": "Campanha de lançamento",
+   "parcial": 0.5,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Nenhum"
+  },
+  "a09": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Campanha de pré-lançamento",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Nenhum"
+  },
+  "a10": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Finalização das vendas",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a11": {
+   "ano": 2027,
+   "completa": 0.66,
+   "nome": "Utilização do sistema de checklist (Comercial)",
+   "parcial": 0.33,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado a análise qualitativa"
+  },
+  "a12": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "100% de estrutura, 100% alvenaria, reboco 5° pavimento",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a13": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 10% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a14": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 20% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a15": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 40% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a16": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 45% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a17": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 50% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a18": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 70% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a19": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 75% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a20": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 85% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a21": {
+   "ano": 2027,
+   "completa": 4,
+   "nome": "Entrega da obra",
+   "parcial": 2,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "FINAL DE OBRA"
+  },
+  "a22": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Início de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "INÍCIO DE OBRA"
+  },
+  "a23": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Orçamento e planejamento definitivo",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "Nenhum"
+  },
+  "a24": {
+   "ano": 2027,
+   "completa": 1,
+   "nome": "Orçamento e planejamento prévio",
+   "parcial": 0.5,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": ""
+  },
+  "a25": {
+   "ano": 2027,
+   "completa": 0.66,
+   "nome": "Utilização do sistema de checklist (Obras)",
+   "parcial": 0.33,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado a análise qualitativa"
+  },
+  "a26": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "1ª etapa de personalização",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "PERSONALIZAÇÃO (1ª ETAPA)"
+  },
+  "a27": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "2ª etapa de personalização",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "PERSONALIZAÇÃO (2ª ETAPA)"
+  },
+  "a28": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "3ª etapa de personalização",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "PERSONALIZAÇÃO (3ª ETAPA)"
+  },
+  "a29": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Anteprojeto",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "ANTE-PROJETO"
+  },
+  "a30": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Encaminhamento do projeto legal",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "PROJETO LEGAL"
+  },
+  "a31": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Finalização de todos os projetos de engenharia",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "PROJETO ESTRUTURAL, PROJETO ARQUITETÔNICO, PROJETO HIDROSSANITÁRIO, PROJETO ELÉTRICO"
+  },
+  "a32": {
+   "ano": 2027,
+   "completa": 1,
+   "nome": "Incorporação obtida",
+   "parcial": 0.5,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "INCORPORAÇÃO"
+  },
+  "a33": {
+   "ano": 2027,
+   "completa": 1,
+   "nome": "Lançamento de todos os projetos",
+   "parcial": 0.5,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": ""
+  },
+  "a34": {
+   "ano": 2027,
+   "completa": 4,
+   "nome": "Obtenção do alvará de construção",
+   "parcial": 2,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "ALVARÁ DE CONSTRUÇÃO"
+  },
+  "a35": {
+   "ano": 2027,
+   "completa": 0.66,
+   "nome": "Utilização do sistema de checklist (Projetos)",
+   "parcial": 0.33,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado a análise qualitativa"
+  },
+  "a36": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 90% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a37": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Atingimento de 95% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "a38": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 13 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a39": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 12 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a40": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 41 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a41": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 33 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a42": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 16 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a43": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Redução do estoque em 167 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "a45": {
+   "ano": 2027,
+   "completa": 2,
+   "nome": "Finalização dos projetos de interiores",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": ""
+  },
+  "b01": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Encaminhamento do projeto legal",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "PROJETO LEGAL"
+  },
+  "b02": {
+   "ano": 2026,
+   "completa": 1,
+   "nome": "Lançamento de todos os projetos",
+   "parcial": 0.5,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "ANTE-PROJETO"
+  },
+  "b03": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Finalização de todos os projetos",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "PROJETO ESTRUTURAL, PROJETO ARQUITETÔNICO, PROJETO HIDROSSANITÁRIO, PROJETO ELÉTRICO"
+  },
+  "b04": {
+   "ano": 2026,
+   "completa": 4,
+   "nome": "Obtenção do alvará de construção",
+   "parcial": 2,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "ALVARÁ DE CONSTRUÇÃO"
+  },
+  "b05": {
+   "ano": 2026,
+   "completa": 1,
+   "nome": "Orçamento e planejamento prévio",
+   "parcial": 0.5,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": ""
+  },
+  "b06": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Orçamento e planejamento definitivo",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "Nenhum"
+  },
+  "b07": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Campanha de pré-lançamento",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Nenhum"
+  },
+  "b08": {
+   "ano": 2026,
+   "completa": 1,
+   "nome": "Campanha de lançamento",
+   "parcial": 0.5,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Nenhum"
+  },
+  "b09": {
+   "ano": 2026,
+   "completa": 4,
+   "nome": "Atingimento da demanda mínima",
+   "parcial": 2,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "b10": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Início de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "INÍCIO DE OBRA"
+  },
+  "b11": {
+   "ano": 2026,
+   "completa": 4,
+   "nome": "Assinatura com a CEF",
+   "parcial": 2,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "APROVAÇÃO CAIXA ECONÔNICA FEDERAL (CRÉDITO ASSOCIATIVO)"
+  },
+  "b12": {
+   "ano": 2026,
+   "completa": 4,
+   "nome": "Entrega da obra",
+   "parcial": 2,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "FINAL DE OBRA"
+  },
+  "b13": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Finalização das vendas",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "b14": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Utilização do sistema de checklist (Vendas)",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado a análise qualitativa"
+  },
+  "b15": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Utilização do sistema de checklist (Obras)",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado a análise qualitativa"
+  },
+  "b16": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Utilização do sistema de checklist (Projetos)",
+   "parcial": 1,
+   "setor": "Projetos",
+   "tipo": "Permanente",
+   "vinculo": "Vinculado a análise qualitativa"
+  },
+  "b17": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Atingimento de 85% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "b18": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Atingimento de 30% de vendas",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "b19": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Redução do estoque em 17 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "b20": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Atingimento de 40% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "b21": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Atingimento de 50% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "b22": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Atingimento de 75% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "b23": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Atingimento de 20% de obra",
+   "parcial": 1,
+   "setor": "Obras",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado a PLS"
+  },
+  "b24": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Redução do estoque em 10 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "b25": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Redução do estoque em 40 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  },
+  "b26": {
+   "ano": 2026,
+   "completa": 2,
+   "nome": "Redução do estoque em 60 unidades",
+   "parcial": 1,
+   "setor": "Comercial",
+   "tipo": "Intermediário",
+   "vinculo": "Vinculado ao dashboard de vendas"
+  }
+ },
+ "cfg": {
+  "bonus-2026": {
+   "c1": [
+    50,
+    80,
+    100,
+    120
+   ],
+   "dist": [
+    14,
+    12,
+    10,
+    8
+   ],
+   "meses": [
+    {
+     "d4": 50,
+     "l2": 0.002667567142857143,
+     "l3": 0.06970103208333334,
+     "l4": 0,
+     "p1": 0,
+     "r2": 0.002667567142857143,
+     "r3": 0.06970103208333334
+    },
+    {
+     "d4": 11.111111,
+     "l2": 0.08825680571428572,
+     "l3": 0.10842592916666666,
+     "l4": 2,
+     "p1": 2,
+     "r2": 0.08825680571428572,
+     "r3": 0.10842592916666666
+    },
+    {
+     "d4": 10.526316,
+     "l2": 0.18274264464285717,
+     "l3": 0.19749660708333336,
+     "l4": 2,
+     "p1": 11,
+     "r2": 0.18274264464285717,
+     "r3": 0.19749660708333336
+    },
+    {
+     "d4": 9.52381,
+     "l2": 0.20151943035714287,
+     "l3": 0.29532480958333335,
+     "l4": 3,
+     "p1": 11,
+     "r2": 0.20151943035714287,
+     "r3": 0.29532480958333335
+    },
+    {
+     "d4": 14.285714,
+     "l2": 0.19326423750000002,
+     "l3": 0.36360516625,
+     "l4": 0,
+     "p1": 15,
+     "r2": 0.19326423750000002,
+     "r3": 0.36360516625
+    },
+    {
+     "d4": 24,
+     "l2": 0.2049408125,
+     "l3": 0.5000645987500001,
+     "l4": 0,
+     "p1": 24,
+     "r2": 0.2049408125,
+     "r3": 0.5000645987500001
+    },
+    {
+     "d4": 22.580645,
+     "l2": 0.25218440392857144,
+     "l3": 0.6113484812500001,
+     "l4": 0,
+     "p1": 24,
+     "r2": 0.25218440392857144,
+     "r3": 0.6113484812500001
+    },
+    {
+     "d4": 21.212121,
+     "l2": 0.2680522610714286,
+     "l3": 0.6979573475,
+     "l4": 0,
+     "p1": 32,
+     "r2": 0.2680522610714286,
+     "r3": 0.6979573475
+    },
+    {
+     "d4": 22.222222,
+     "l2": 0.2892894217857143,
+     "l3": 0.82725599875,
+     "l4": 0,
+     "p1": 35,
+     "r2": 0.2892894217857143,
+     "r3": 0.82725599875
+    },
+    {
+     "d4": 20,
+     "l2": 0.3260751360714286,
+     "l3": 0.9334404583333333,
+     "l4": 0,
+     "p1": 35,
+     "r2": 0.3260751360714286,
+     "r3": 0.9334404583333333
+    },
+    {
+     "d4": 18.181818,
+     "l2": 0.3320215714285714,
+     "l3": 1.0284996666666668,
+     "l4": 0,
+     "p1": null,
+     "r2": 0.3320215714285714,
+     "r3": 1.0071249166666667
+    },
+    {
+     "d4": null,
+     "l2": null,
+     "l3": null,
+     "l4": null,
+     "p1": null,
+     "r2": null,
+     "r3": null
+    }
+   ],
+   "mult": [
+    1,
+    1.25,
+    1.375,
+    1.5
+   ],
+   "pesos": [
+    30,
+    30,
+    30,
+    10
+   ],
+   "ref": 0
+  },
+  "geral": {
+   "ano": 2027,
+   "showBonus": true,
+   "tol": [
+    30,
+    90,
+    120,
+    180
+   ]
+  }
+ }
+}

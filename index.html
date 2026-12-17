@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metas gerais 2027 · ZR3</title>
+<meta name="claude:search" content="Painel das metas gerais da construtora para 2027, com pontuação por setor e por empreendimento, calendário de prazos e acompanhamento da bonificação por resultados. Montado na moldura do sistema de checklists da empresa, com menu lateral, tema claro e escuro e uma página de configurações onde editores cadastram metas, atividades e os valores de referência.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: o próprio Backoffice do Cheki — mesma moldura, menus e tokens, para quem já usa o sistema se localizar
+   IDEA: o quadro de metas da reunião de gestão, aberto para toda a empresa, sem os valores em R$
+   PICTURE: a curva de pontos do ano contra as faixas de bonificação + o mapa empreendimento × mês
+   COLOUR and TYPE: tokens do Cheki (escuro #060a0f / claro #f8f8f9, primário areia #eaddcd), Inter + Sora nos títulos
+   LAYOUT: menu lateral 256px recolhível → cabeçalho 56px → página com filtros, indicadores, gráfico, mapa e lista */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f8f9,#060a0f);--fg:light-dark(#14202c,#fff);--card:light-dark(#fff,#14202c);--muted:light-dark(#f1f2f2,#27323d);--mfg:light-dark(#565e67,#bdc1c4);
+--border:light-dark(#e3e4e6,#ffffff1f);--input:light-dark(#e3e4e6,#ffffff26);--primary:light-dark(#14202c,#eaddcd);--pfg:light-dark(#fff,#14202c);--ring:light-dark(#0b5fa5,#eaddcd);
+--sacc:light-dark(#ecedee,#14202c);--ghost:light-dark(#14202c0a,#ffffff0b);--hover:light-dark(#14202c0d,#ffffff12);--seg:light-dark(#d9dbde,#3a4550);
+--ok:#22a05a;--tol:#2f6fe0;--fora:#e0a800;--penp:#f97316;--pent:#dc2626;--venc:#dc2626;--prox:#e0a800;--aberto:light-dark(#b9bdc2,#56616c);--line:light-dark(#14202c,#eaddcd);--k1:light-dark(#4f46e5,#818cf8);--k2:light-dark(#0891b2,#22d3ee);--k3:light-dark(#9333ea,#c084fc);--k4:light-dark(#64748b,#94a3b8);--k5:light-dark(#db2777,#f472b6);--sP:light-dark(#7c3aed,#a78bfa);--sC:light-dark(#0f766e,#2dd4bf);--sO:light-dark(#1f2937,#e5e7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.tl{color-scheme:light!important;--bg:#f8f8f9;--fg:#14202c;--card:#fff;--muted:#f1f2f2;--mfg:#565e67;--border:#e3e4e6;--input:#e3e4e6;--primary:#14202c;--pfg:#fff;--ring:#0b5fa5;--sacc:#ecedee;--ghost:#14202c0a;--hover:#14202c0d;--seg:#d9dbde;--aberto:#b9bdc2;--line:#14202c;--sP:#7c3aed;--sC:#0f766e;--sO:#1f2937;--k1:#4f46e5;--k2:#0891b2;--k3:#9333ea;--k4:#64748b}
+body.td{color-scheme:dark!important;--bg:#060a0f;--fg:#fff;--card:#14202c;--muted:#27323d;--mfg:#bdc1c4;--border:#ffffff1f;--input:#ffffff26;--primary:#eaddcd;--pfg:#14202c;--ring:#eaddcd;--sacc:#14202c;--ghost:#ffffff0b;--hover:#ffffff12;--seg:#3a4550;--aberto:#56616c;--line:#eaddcd;--sP:#a78bfa;--sC:#2dd4bf;--sO:#e5e7eb;--k1:#818cf8;--k2:#22d3ee;--k3:#c084fc;--k4:#94a3b8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bkt{margin-bottom:12px}.bkt1{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:28px;align-items:center}
+.bkr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;margin-bottom:12px}
+.como{margin-bottom:12px}.como p{margin:4px 0 10px;line-height:1.55}.como .tw{margin:6px 0 10px}.como .lt td{white-space:normal}
+@media (max-width:1180px){.bkr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.bkt1{grid-template-columns:1fr;gap:6px}.bkr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.back{margin-bottom:12px;height:32px;font-size:13px;text-decoration:none!important;display:inline-flex}
+</style>
+</head>
+<body>
+<style>
+.app{display:flex;min-height:100vh}
+.sb{width:256px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);transition:width .2s;z-index:30}
+.sb .hd{display:flex;align-items:center;gap:16px;padding:8px 16px 8px 14px;height:56px}
+.logo{height:40px;width:auto;flex:none}.logo .lk{fill:light-dark(#000,#fff)}.logo .lg{fill:light-dark(#707070,#e0e0df)}.logo .lb{fill:light-dark(#045098,#fff)}
+.logo path:nth-child(n+9){fill:light-dark(#045098,#e0e0df)}
+body.tl .logo .lk{fill:#000}body.tl .logo .lg{fill:#707070}body.tl .logo .lb,body.tl .logo path:nth-child(n+9){fill:#045098}
+body.td .logo .lk,body.td .logo .lb{fill:#fff}body.td .logo .lg,body.td .logo path:nth-child(n+9){fill:#e0e0df}
+.sb .hd b{font-size:14px;font-weight:600}
+.sb nav{flex:1;overflow-y:auto;padding:0 8px 8px;scrollbar-width:thin}
+.gl{height:32px;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:500;color:color-mix(in srgb,var(--fg) 70%,transparent);margin-top:8px}
+.mi{display:flex;align-items:center;gap:8px;height:36px;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:14px;white-space:nowrap;width:100%;text-align:left}
+.mi:hover,.si:hover{background:var(--sacc)}
+.mi .lbl{flex:1;overflow:hidden;text-overflow:ellipsis}
+.badge{background:#ef4444;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 6px;line-height:16px}
+.sub{margin:2px 0 2px 22px;padding-left:10px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:2px}
+.si{display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:8px;text-decoration:none;font-size:14px;white-space:nowrap}
+.si.on{background:var(--sacc);font-weight:500}.si svg.i{width:13px;height:13px;color:var(--mfg)}
+.sb .ft{padding:10px 18px;font-size:12px;color:var(--mfg)}
+.mini .sb{width:52px}.mini .sb .lbl,.mini .sb .hd b,.mini .sb .gl,.mini .sub,.mini .sb .badge,.mini .sb .chev,.mini .sb .ft{display:none}
+.mini .sb .hd{padding:8px 6px;justify-content:center}.mini .logo{height:32px}.mini .mi{justify-content:center;padding:8px}
+.main{flex:1;display:flex;flex-direction:column}
+header{height:56px;display:flex;align-items:center;gap:8px;padding:0 16px;position:sticky;top:0;background:var(--bg);z-index:25}
+header .crumb{font-weight:600;font-size:14px;padding-left:8px;border-left:1px solid var(--border);margin-left:4px;white-space:nowrap}
+.ib{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:6px}.ib:hover{background:var(--hover)}
+.srch{margin-left:auto;display:flex;align-items:center;gap:8px;height:32px;border:1px solid var(--input);border-radius:6px;padding:0 6px 0 10px;color:var(--mfg);background:var(--ghost)}
+.srch kbd{font:500 11px Inter;background:var(--muted);border-radius:4px;padding:1px 5px;color:var(--fg)}
+.role{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--border);font-size:12px;color:var(--mfg);white-space:nowrap}
+.role svg.i{width:13px;height:13px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--pfg);display:grid;place-items:center;font-weight:700;font-size:13px;margin-left:4px;flex:none}
+.scrim{display:none}
+.bell{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:var(--pfg);display:grid;place-items:center;box-shadow:0 6px 18px #0005;z-index:20;text-decoration:none}
+.bell .badge{position:absolute;top:-6px;right:-8px}.bell svg.i{width:20px;height:20px}
+@media(max-width:900px){
+ .sb{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px #0006}
+ .open .sb{transform:none}.open .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:29}
+ .mini .sb{width:256px}.mini .sb .lbl,.mini .sb .hd b,.mini .sb .gl,.mini .sub,.mini .sb .ft{display:revert}
+ .srch span,.srch kbd,.role span{display:none}}
+</style>
+<div class="app" id="app">
+  <aside class="sb" id="sb">
+    <div class="hd"><svg class="logo" viewBox="20.363 16.324 222.1 302.3" role="img" aria-label="ZR3 Empreendimentos"><path class="lk" d="M 22.3 149.4 L 22.3 169.4 L 62.1 169.4 L 20.3 269.8 L 20.3 289.4 L 84.7 289.4 L 84.7 269.4 L 42.9 269.4 L 84.7 169.0 L 84.7 149.4 Z M 166.0 289.4 C 165.0 286.8 164.3 284.2 164.0 281.5 C 163.7 278.8 163.6 275.7 163.6 272.4 L 163.6 250.8 C 163.7 245.9 163.2 241.5 162.3 237.6 C 161.4 233.7 159.8 230.3 157.7 227.5 C 155.6 224.7 152.7 222.5 149.0 221.0 C 153.9 218.7 157.5 215.2 159.9 210.5 C 162.3 205.8 163.4 199.8 163.4 192.6 L 163.4 181.6 C 163.5 174.4 162.3 168.4 160.0 163.7 C 157.8 158.9 154.2 155.3 149.4 153.0 C 144.6 150.6 138.4 149.4 130.8 149.4 L 97.7 149.4 L 97.7 289.4 L 119.7 289.4 L 119.7 232.4 L 127.3 232.4 C 130.6 232.4 133.3 233.0 135.4 234.1 C 137.5 235.3 139.1 237.2 140.1 239.8 C 141.1 242.4 141.6 245.9 141.6 250.2 L 141.6 272.2 C 141.6 275.0 141.7 277.3 141.8 279.2 C 141.9 281.0 142.0 282.5 142.2 283.7 C 142.4 284.9 142.6 285.9 142.8 286.8 C 143.1 287.6 143.3 288.5 143.6 289.4 Z M 130.3 169.4 C 134.1 169.4 137.0 170.6 138.8 172.9 C 140.6 175.2 141.5 178.9 141.4 183.8 L 141.4 197.6 C 141.4 201.3 140.9 204.2 139.8 206.4 C 138.8 208.6 137.3 210.1 135.3 211.1 C 133.3 212.0 131.0 212.4 128.3 212.4 L 119.7 212.4 L 119.7 169.4 Z M 130.3 169.4"/><path class="lb" d="M 220.4 191.6 C 220.4 195.3 219.9 198.2 218.8 200.4 C 217.7 202.6 216.2 204.1 214.3 205.1 C 212.3 206.0 209.9 206.4 207.2 206.4 L 198.6 206.4 L 198.6 226.4 L 206.0 226.4 C 209.3 226.4 212.1 227.0 214.2 228.1 C 216.3 229.3 217.9 231.2 218.9 233.8 C 219.9 236.4 220.4 239.9 220.4 244.2 L 220.4 255.2 C 220.4 259.3 219.9 262.5 219.0 264.8 C 218.1 267.1 216.8 268.7 215.1 269.6 C 213.4 270.6 211.3 271.0 209.0 271.0 C 205.5 271.0 202.7 270.0 200.7 267.8 C 198.7 265.7 197.6 262.1 197.6 257.2 L 197.6 244.2 L 176.8 244.2 L 176.8 255.8 C 176.8 263.3 178.1 269.6 180.5 274.8 C 183.0 280.1 186.6 284.1 191.5 286.8 C 196.4 289.6 202.4 290.9 209.6 291.0 C 216.8 290.9 222.8 289.6 227.7 286.8 C 232.6 284.1 236.2 280.1 238.7 274.8 C 241.2 269.6 242.4 263.3 242.4 255.8 L 242.4 244.8 C 242.4 237.7 241.3 231.6 238.8 226.6 C 236.4 221.6 232.5 217.8 227.0 215.4 C 232.3 213.2 236.2 209.7 238.7 205.0 C 241.2 200.2 242.4 194.1 242.4 186.6 L 242.4 183.0 C 242.4 175.5 241.2 169.2 238.7 163.9 C 236.2 158.7 232.6 154.7 227.7 152.0 C 222.8 149.2 216.8 147.9 209.6 147.8 C 202.4 147.9 196.4 149.2 191.5 152.0 C 186.6 154.7 183.0 158.7 180.5 163.9 C 178.1 169.2 176.8 175.5 176.8 183.0 L 176.8 190.6 L 197.6 190.6 L 197.6 181.6 C 197.6 176.7 198.7 173.1 200.7 171.0 C 202.7 168.8 205.5 167.8 209.0 167.8 C 211.3 167.8 213.4 168.2 215.1 169.2 C 216.8 170.1 218.1 171.7 219.0 174.1 C 219.9 176.4 220.4 179.7 220.4 183.8 Z M 220.4 191.6"/><path class="lk" d="M 23.6 304.0 L 28.1 304.0 L 28.1 301.6 L 21.0 301.6 L 21.0 318.4 L 28.1 318.4 L 28.1 316.0 L 23.6 316.0 L 23.6 311.0 L 27.2 311.0 L 27.2 308.6 L 23.6 308.6 Z M 39.0 301.6 L 35.3 301.6 L 35.3 318.4 L 37.6 318.4 L 37.6 306.5 L 39.6 318.4 L 42.1 318.4 L 43.9 306.3 L 43.9 318.4 L 46.4 318.4 L 46.4 301.6 L 42.7 301.6 L 40.9 313.5 Z M 57.8 301.6 L 53.9 301.6 L 53.9 318.4 L 56.6 318.4 L 56.6 312.1 L 57.8 312.1 C 59.1 312.1 60.1 311.7 60.8 311.0 C 61.4 310.3 61.7 309.3 61.7 307.9 L 61.7 305.7 C 61.7 304.4 61.4 303.3 60.8 302.6 C 60.1 301.9 59.1 301.6 57.8 301.6 M 57.8 304.0 C 58.1 304.0 58.3 304.0 58.5 304.1 C 58.7 304.2 58.8 304.4 58.9 304.6 C 59.0 304.8 59.1 305.2 59.1 305.6 L 59.1 308.1 C 59.1 308.5 59.0 308.8 58.9 309.0 C 58.8 309.3 58.7 309.4 58.5 309.5 C 58.3 309.6 58.1 309.7 57.8 309.7 L 56.6 309.7 L 56.6 304.0 Z M 76.7 318.4 C 76.6 318.1 76.5 317.7 76.5 317.4 C 76.5 317.1 76.4 316.7 76.4 316.3 L 76.4 313.7 C 76.5 313.2 76.4 312.6 76.3 312.2 C 76.2 311.7 76.0 311.3 75.7 310.9 C 75.5 310.6 75.1 310.3 74.7 310.2 C 75.3 309.9 75.7 309.5 76.0 308.9 C 76.3 308.3 76.4 307.6 76.4 306.8 L 76.4 305.4 C 76.4 304.6 76.3 303.9 76.0 303.3 C 75.7 302.7 75.3 302.3 74.7 302.0 C 74.2 301.7 73.4 301.6 72.5 301.6 L 68.5 301.6 L 68.5 318.4 L 71.2 318.4 L 71.2 311.5 L 72.1 311.5 C 72.5 311.5 72.8 311.6 73.1 311.7 C 73.3 311.9 73.5 312.1 73.6 312.4 C 73.8 312.7 73.8 313.1 73.8 313.7 L 73.8 316.3 C 73.8 316.6 73.8 316.9 73.8 317.1 C 73.8 317.4 73.9 317.5 73.9 317.7 C 73.9 317.8 73.9 318 74.0 318.1 C 74.0 318.2 74.0 318.3 74.0 318.4 Z M 72.4 304.0 C 72.9 304.0 73.3 304.1 73.5 304.4 C 73.7 304.7 73.8 305.1 73.8 305.7 L 73.8 307.4 C 73.8 307.8 73.7 308.1 73.6 308.4 C 73.5 308.7 73.3 308.9 73.0 309.0 C 72.8 309.1 72.5 309.1 72.2 309.1 L 71.2 309.1 L 71.2 304.0 Z M 86.4 304.0 L 90.9 304.0 L 90.9 301.6 L 83.8 301.6 L 83.8 318.4 L 90.9 318.4 L 90.9 316.0 L 86.4 316.0 L 86.4 311.0 L 90.0 311.0 L 90.0 308.6 L 86.4 308.6 Z M 100.8 304.0 L 105.4 304.0 L 105.4 301.6 L 98.2 301.6 L 98.2 318.4 L 105.4 318.4 L 105.4 316.0 L 100.8 316.0 L 100.8 311.0 L 104.4 311.0 L 104.4 308.6 L 100.8 308.6 Z M 118.2 318.4 L 120.9 318.4 L 120.9 301.6 L 118.6 301.6 L 118.6 311.6 L 115.8 301.6 L 112.5 301.6 L 112.5 318.4 L 114.9 318.4 L 114.9 306.2 Z M 128.4 318.4 L 132.6 318.4 C 133.9 318.4 134.9 318.0 135.5 317.3 C 136.2 316.6 136.5 315.6 136.5 314.2 L 136.5 305.7 C 136.5 304.4 136.2 303.3 135.5 302.6 C 134.9 301.9 133.9 301.6 132.6 301.6 L 128.4 301.6 Z M 132.5 304.0 C 132.8 304.0 133.0 304.0 133.2 304.1 C 133.4 304.2 133.6 304.4 133.7 304.6 C 133.8 304.9 133.8 305.2 133.8 305.6 L 133.8 314.3 C 133.8 314.7 133.8 315.1 133.7 315.3 C 133.6 315.5 133.4 315.7 133.2 315.8 C 133.0 315.9 132.8 316.0 132.5 316.0 L 131.0 316.0 L 131.0 304.0 Z M 143.7 318.4 L 146.4 318.4 L 146.4 301.6 L 143.7 301.6 Z M 157.5 301.6 L 153.9 301.6 L 153.9 318.4 L 156.2 318.4 L 156.2 306.5 L 158.1 318.4 L 160.6 318.4 L 162.4 306.3 L 162.4 318.4 L 164.9 318.4 L 164.9 301.6 L 161.3 301.6 L 159.5 313.5 Z M 175.1 304.0 L 179.6 304.0 L 179.6 301.6 L 172.4 301.6 L 172.4 318.4 L 179.6 318.4 L 179.6 316.0 L 175.1 316.0 L 175.1 311.0 L 178.7 311.0 L 178.7 308.6 L 175.1 308.6 Z M 192.5 318.4 L 195.2 318.4 L 195.2 301.6 L 192.8 301.6 L 192.8 311.6 L 190.1 301.6 L 186.8 301.6 L 186.8 318.4 L 189.2 318.4 L 189.2 306.2 Z M 201.9 304.0 L 204.6 304.0 L 204.6 318.4 L 207.3 318.4 L 207.3 304.0 L 210.0 304.0 L 210.0 301.6 L 201.9 301.6 Z M 219.2 305.4 C 219.2 304.8 219.3 304.4 219.6 304.2 C 219.8 303.9 220.1 303.8 220.6 303.8 C 221.0 303.8 221.3 303.9 221.6 304.2 C 221.8 304.4 221.9 304.8 221.9 305.4 L 221.9 314.5 C 221.9 315.1 221.8 315.5 221.6 315.8 C 221.3 316.0 221.0 316.2 220.6 316.2 C 220.1 316.2 219.8 316.0 219.6 315.8 C 219.3 315.5 219.2 315.1 219.2 314.5 Z M 216.6 314.3 C 216.6 315.2 216.7 316.0 217.0 316.6 C 217.3 317.3 217.8 317.7 218.4 318.1 C 219.0 318.4 219.7 318.6 220.6 318.6 C 221.4 318.6 222.2 318.4 222.7 318.1 C 223.3 317.7 223.8 317.3 224.1 316.6 C 224.4 316.0 224.6 315.2 224.6 314.3 L 224.6 305.6 C 224.6 304.7 224.4 303.9 224.1 303.3 C 223.8 302.7 223.3 302.2 222.7 301.9 C 222.2 301.6 221.4 301.4 220.6 301.4 C 219.7 301.4 219.0 301.6 218.4 301.9 C 217.8 302.2 217.3 302.7 217.0 303.3 C 216.7 303.9 216.6 304.7 216.6 305.6 Z M 231.5 305.6 C 231.5 306.3 231.6 306.9 231.8 307.4 C 232.0 308.0 232.2 308.4 232.5 308.9 C 232.8 309.3 233.2 309.7 233.5 310.0 C 233.9 310.4 234.3 310.7 234.6 311.1 C 235.0 311.4 235.3 311.7 235.6 312.1 C 236 312.4 236.2 312.8 236.4 313.2 C 236.6 313.6 236.7 314.0 236.7 314.5 C 236.7 314.9 236.6 315.2 236.5 315.5 C 236.4 315.7 236.2 315.9 236.0 316.0 C 235.8 316.1 235.6 316.1 235.3 316.1 C 235.0 316.1 234.8 316.1 234.6 316.0 C 234.4 315.9 234.2 315.7 234.1 315.5 C 234.0 315.2 233.9 314.9 233.9 314.5 L 233.9 313.3 L 231.4 313.3 L 231.4 314.3 C 231.4 315.2 231.6 316.0 231.9 316.6 C 232.2 317.3 232.6 317.7 233.2 318.1 C 233.8 318.4 234.5 318.6 235.4 318.6 C 236.2 318.6 237.0 318.4 237.5 318.1 C 238.1 317.7 238.6 317.3 238.9 316.6 C 239.2 316.0 239.3 315.2 239.3 314.3 C 239.3 313.7 239.2 313.0 239.0 312.5 C 238.8 312.0 238.6 311.5 238.3 311.1 C 238.0 310.7 237.6 310.3 237.3 309.9 C 236.9 309.6 236.5 309.2 236.2 308.9 C 235.8 308.6 235.5 308.2 235.2 307.9 C 234.9 307.5 234.6 307.2 234.4 306.8 C 234.2 306.4 234.1 305.9 234.1 305.4 C 234.1 304.8 234.3 304.4 234.5 304.2 C 234.7 303.9 235.0 303.8 235.5 303.8 C 235.9 303.8 236.2 303.9 236.4 304.2 C 236.7 304.4 236.8 304.8 236.8 305.4 L 236.8 306.1 L 239.3 306.1 L 239.3 305.6 C 239.3 304.7 239.1 303.9 238.8 303.3 C 238.6 302.7 238.1 302.2 237.5 301.9 C 237.0 301.6 236.2 301.4 235.4 301.4 C 234.5 301.4 233.8 301.6 233.2 301.9 C 232.7 302.2 232.2 302.7 231.9 303.3 C 231.7 303.9 231.5 304.7 231.5 305.6"/><path class="lg" d="M 129.3 123.8 C 63.5 142.0 51.0 120.5 96.1 99.8 L 96.1 102 C 58.4 120.9 87.9 132.8 129.3 123.8 M 155.9 81.6 C 156.2 81.6 156.5 81.5 156.8 81.4 C 156.5 81.5 156.2 81.6 155.9 81.7 Z M 155.9 81.6"/><path class="lg" d="M 112.1 23.4 L 136.2 16.3 L 136.2 115.8 L 112.1 107.9 Z M 112.1 23.4"/><path class="lk" d="M 160.2 23.4 L 136.2 16.3 L 136.2 115.8 L 160.2 107.9 Z M 160.2 23.4"/><path class="lg" d="M 91.9 55.1 L 109.4 49.9 L 109.4 122.1 L 91.9 116.3 Z M 91.9 55.1"/><path class="lk" d="M 126.8 55.1 L 109.4 49.9 L 109.4 122.1 L 126.8 116.3 Z M 126.8 55.1"/><path class="lb" d="M 118.9 36.8 C 208.4 21.6 221.7 66.7 162.4 78.9 C 201.8 66.7 201.8 31.2 118.9 36.8"/><path class="lb" d="M 163.0 80.6 C 247.3 58.1 242.0 116.2 109.5 130.9 C 244.6 99.8 215.2 69.7 163.0 80.6"/></svg><b>Checklists</b></div>
+    <nav id="nav" aria-label="Menu principal"></nav>
+    <div class="ft">v1.12.0</div>
+  </aside>
+  <div class="scrim" data-act="scrim"></div>
+  <div class="main">
+    <header>
+      <button class="ib" data-act="sidebar" aria-label="Recolher menu" title="Recolher menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M9 3v18" /></svg></button>
+      <span class="crumb">Backoffice</span>
+      <button class="srch" data-act="search" title="Buscar metas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+      <span class="role" id="role"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Leitura</span></span>
+      <button class="ib" data-act="theme" id="themeBtn" title="Alternar tema"></button>
+      <span class="av" aria-hidden="true">Z</span>
+    </header>
+<style>
+.page{padding:16px clamp(12px,2vw,32px) 96px;max-width:1440px;width:100%}
+h1{font:600 24px/1.25 Sora,Inter,sans-serif;letter-spacing:-.6px;margin:8px 0 2px}
+.desc{color:var(--mfg);margin:0 0 16px;max-width:820px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.stg{height:36px;padding:0 12px;border:1px solid var(--input);border-radius:6px;font-weight:500;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.stg.on{background:var(--muted)}.stg:not(.on):hover{background:var(--hover)}
+.stg i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.sel{height:36px;border:1px solid var(--input);border-radius:6px;background:var(--bg);padding:0 32px 0 12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;font-size:14px;max-width:100%}
+.sel option{background:var(--card);color:var(--fg)}
+.meta{color:var(--mfg);font-size:12px}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mfg)}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--aberto)}.sync.on i{background:var(--ok)}.sync.warn i{background:var(--fora)}
+.btn{height:32px;padding:0 10px;border:1px solid var(--border);border-radius:6px;background:var(--ghost);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--hover)}
+.btn.pri{background:var(--primary);color:var(--pfg);border-color:var(--primary)}.btn.pri:hover:not(:disabled){filter:brightness(.95);background:var(--primary)}
+.btn.warn{color:#dc2626;border-color:color-mix(in srgb,#dc2626 50%,transparent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ml{margin-left:auto}
+.box{border:1px solid var(--border);border-radius:8px;padding:16px;background:var(--card)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 12px}
+.kl{font-size:12px;color:var(--mfg);display:flex;align-items:center;gap:6px}.kv{font:700 24px/1.2 Inter;margin-top:2px;white-space:nowrap}.kv small{font-size:14px;font-weight:500;color:var(--mfg)}
+.ks{font-size:12px;color:var(--mfg);margin-top:2px}
+.kb{height:6px;border-radius:999px;background:var(--muted);overflow:hidden;margin-top:8px;display:flex}.kb i{display:block;height:100%}
+.h2{margin:0;font:600 15px/1.3 Inter;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hp{margin:2px 0 12px;font-size:12.5px;color:var(--mfg);max-width:880px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;margin-bottom:12px;align-items:stretch}
+.stack3{display:grid;gap:12px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mfg);align-items:center}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.leg i.ln{width:18px;height:0;border-top:2.5px solid;border-radius:0;vertical-align:3px}.leg i.ln.d{border-top-style:dashed}
+.fig{position:relative;height:300px;margin-top:8px}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .ax{font-size:11px;fill:var(--mfg)}.fig .gl2{stroke:var(--border)}.fig .tier{stroke:var(--mfg);stroke-dasharray:3 4;stroke-width:1}
+.fig .tl{font-size:11px;font-weight:600;fill:var(--mfg)}.fig .today{stroke:var(--fg);opacity:.4}
+.fig .lab{font-size:11px;font-weight:600;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.sec{border-top:1px solid var(--border);padding:12px 0 0;margin-top:12px}.sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sec .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600}.sec .t span{font-weight:400;font-size:12px;color:var(--mfg)}
+.sbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--muted);margin:8px 0 6px;gap:2px}.sbar i{height:100%;display:block}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;background:color-mix(in srgb,var(--d) 16%,transparent);color:var(--fg)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--d)}
+.pill.pv{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--d) 70%,transparent);border:0}
+.d-ok{--d:var(--ok)}.d-tol{--d:var(--tol)}.d-fora{--d:var(--fora)}.d-penp{--d:var(--penp)}.d-pent{--d:var(--pent)}.d-venc{--d:var(--venc)}.d-prox{--d:var(--prox)}.d-aberto{--d:var(--aberto)}
+/* mapa */
+.mapw{overflow-x:auto;margin-top:8px}
+.map{display:grid;grid-template-columns:minmax(200px,1.7fr) repeat(12,minmax(44px,1fr));min-width:840px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.map>div{border-bottom:1px solid var(--border);padding:7px 6px;min-height:34px;display:flex;flex-wrap:wrap;gap:2px;align-content:center}
+.map>div:not(.e):not(.mh){border-left:1px solid var(--border);justify-content:center}
+.map .mh{font-size:11px;font-weight:600;color:var(--mfg);justify-content:center;background:var(--muted);text-transform:capitalize}
+.map .mh.e{justify-content:flex-start;padding-left:12px}
+.map .e{padding-left:12px;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:20px}
+.map .e b{display:inline-block;min-width:30px;font-size:11px;font-weight:700;color:var(--mfg)}
+.map .cur{background:color-mix(in srgb,var(--ring) 7%,transparent)}
+.map>div.last{border-bottom:0}
+.sq{width:13px;height:13px;border-radius:2px;background:none;flex:none;padding:0;border:0;cursor:pointer}
+.sq svg,.mk{display:block;width:13px;height:13px;overflow:visible}.mk{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-right:5px}
+.pseg{display:inline-flex;gap:3px;padding:3px;border-radius:8px;background:var(--muted)}
+.pseg button{height:26px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:500;color:var(--mfg);white-space:nowrap}
+.pseg button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px #0002}
+.sq:hover,.sq.hl{outline:2px solid var(--fg);outline-offset:1px}
+.dim .sq:not(.hl){opacity:.25}
+/* lista */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.chip{height:28px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chip .c{color:var(--mfg)}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.chip[aria-pressed=true] .c{color:inherit;opacity:.7}
+.q{height:32px;border:1px solid var(--input);border-radius:6px;background:transparent;padding:0 10px;width:240px;font-size:14px}
+.tw{border:1px solid var(--border);border-radius:8px;overflow-x:auto;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%}
+.lt th{height:44px;text-align:left;font-weight:500;padding:0 8px 0 14px;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--card);font-size:13px}
+.lt td{padding:9px 8px 9px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.lt tr:last-child td{border-bottom:0}
+.lt tbody tr:hover td{background:var(--ghost)}
+.lt tr.gh td{background:var(--muted);font-weight:600;font-size:12px;padding-top:6px;padding-bottom:6px}
+.lt tr.gh td span{font-weight:400;color:var(--mfg);text-transform:none}
+.lt tr.flash td{background:color-mix(in srgb,var(--ring) 14%,transparent)}
+.num{text-align:right!important;white-space:nowrap}
+.an{font-weight:500}.as{font-size:12px;color:var(--mfg)}
+.tag{display:inline-block;white-space:nowrap;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--muted)}
+.pos{color:light-dark(#17703f,#4ade80);font-weight:600}.neg{color:#dc2626;font-weight:600}.mut{color:var(--mfg)}
+.empty{padding:48px 16px;text-align:center;color:var(--mfg)}
+.foot{color:var(--mfg);font-size:12px;margin-top:14px;max-width:900px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--ghost);font-size:13px;margin-bottom:12px}
+.note svg.i{margin-top:2px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kv{font-size:20px}.q{width:100%}.fig{height:240px}
+ .lt.stack thead{display:none}.lt.stack tbody tr{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 0;border-bottom:1px solid var(--border)}.lt.stack td{border:0;padding:3px 12px;display:flow-root}
+ .lt.stack td[data-l]::before{content:attr(data-l);float:left;width:7.5em;color:var(--mfg);font-size:12px}.lt.stack tr.gh{display:block}.lt.stack tr.gh td{display:block;padding:6px 12px}.lt.stack .num{text-align:left!important}}
+</style>
+    <main class="page" id="page"><div class="empty">Carregando metas…</div></main>
+  </div>
+</div>
+<a class="bell" href="https://zr3-checklist.com.br/notifications" target="_blank" rel="noopener" aria-label="Notificações"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg><span class="badge">99+</span></a>
+<style>
+/* bonificação */
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.lvl{position:relative;height:10px;border-radius:999px;background:var(--muted);margin:10px 0 4px;overflow:hidden}
+.lvl i{position:absolute;inset:0 auto 0 0;background:var(--line);border-radius:999px}
+.lvt{display:grid;grid-template-columns:repeat(5,1fr);font-size:10.5px;color:var(--mfg)}.lvt span:not(:first-child){text-align:center}.lvt span:first-child{text-align:left}.lvt span:last-child{text-align:right}
+.big{font:700 40px/1.05 Sora,Inter,sans-serif;letter-spacing:-1px}
+.bk5{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.bk{text-align:left;display:block;width:100%;cursor:pointer}.bk:hover{border-color:var(--mfg)}.bk.on{box-shadow:inset 0 0 0 2px var(--fg);border-color:var(--fg)}
+.bsel{flex-wrap:wrap}
+.stk{display:flex;height:12px;border-radius:999px;background:var(--muted);overflow:hidden;margin:10px 0 4px;gap:1px}.stk i{display:block;height:100%}
+.ctb{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mfg);margin:8px 0 4px}.ctb i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}.ctb b{color:var(--fg);font-weight:600}
+.kdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--kc)}
+.kcont{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:12px;color:var(--mfg)}.kcont b{font-size:14px;color:var(--kc);white-space:nowrap}
+.cl .crow{cursor:pointer}.cl .crow:hover td{background:color-mix(in srgb,var(--ring) 6%,transparent)}.cl .crow:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+.cl td{padding-top:8px;padding-bottom:8px}.cl .nw{white-space:nowrap}.cl .ac{width:40px;text-align:right;color:var(--mfg)}.cl .an .mk{margin-right:6px}
+.dov{position:fixed;inset:0;background:#0006;z-index:70;animation:fi .15s}
+.drw{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);z-index:71;background:var(--card);border-left:1px solid var(--border);box-shadow:-12px 0 40px #0003;display:flex;flex-direction:column;animation:si .18s ease-out}
+.drw header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--border)}.drw h2{margin:0;font:600 18px/1.3 Sora,Inter}.drw header .meta{margin:2px 0 0}
+.drb{flex:1;overflow:auto;padding:6px 20px 20px}.drb fieldset:first-child{padding-top:16px}
+.drb fieldset{border:0;border-bottom:1px solid var(--border);margin:0;padding:14px 0}.drb fieldset:last-child{border-bottom:0}
+.drb legend{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mfg);padding:0;margin-bottom:8px}
+.drb label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;margin-bottom:10px}.drb label small{font-weight:400;color:var(--mfg)}
+.drb input,.drb select,.drb textarea{height:38px;border:1px solid var(--input);background:var(--bg);border-radius:6px;padding:0 10px;font-size:15px;width:100%}
+.drb textarea{height:auto;padding:8px 10px;resize:vertical;font:inherit;font-size:14px}
+.drb input:focus,.drb select:focus,.drb textarea:focus{outline:2px solid var(--ring);outline-offset:0}
+.drb .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.drb .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.drauto{font-size:13px;line-height:1.6;padding:10px 12px;border-radius:8px;background:var(--ghost);border:1px solid var(--border);margin-bottom:12px}
+.drw footer{display:flex;gap:8px;align-items:center;padding:12px 20px;border-top:1px solid var(--border)}
+@keyframes si{from{transform:translateX(24px);opacity:.4}}@keyframes fi{from{opacity:0}}
+body.drOpen{overflow:hidden}
+@media(max-width:560px){.drb .g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drb .g2{grid-template-columns:minmax(0,1fr)}}
+.lt tr.fech td,.ct tr.fech td{background:color-mix(in srgb,var(--mfg) 6%,transparent)}
+@media(max-width:1100px){.bk5{grid-template-columns:repeat(2,minmax(0,1fr))}.bk5 .bk:first-child{grid-column:1/-1}}
+/* configurações */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ct td{padding:5px 6px;border-bottom:1px solid var(--border);vertical-align:middle}.ct th{padding:0 6px;height:38px;font-size:12px;font-weight:500;color:var(--mfg);text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--card);position:sticky;top:0}
+.ct input,.ct select,.fg input,.fg select{height:32px;border:1px solid var(--input);background:var(--bg);border-radius:6px;padding:0 8px;font-size:13.5px;width:100%}
+.ct input[type=date]{min-width:128px}.ct .w-cod{width:66px}.ct .w-emp{min-width:150px}.ct .w-at{min-width:240px}.ct .w-n{width:72px;text-align:right}
+.ct input:focus,.ct select:focus,.fg input:focus,.fg select:focus,.q:focus{outline:2px solid var(--ring);outline-offset:0}
+.ct tr.saving td:first-child{box-shadow:inset 3px 0 0 var(--fora)}.ct tr.bad td:first-child{box-shadow:inset 3px 0 0 var(--pent)}
+.ctw{border:1px solid var(--border);border-radius:8px;overflow:auto;max-height:max(420px,calc(100vh - 260px));background:var(--card)}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 4px}
+.fg label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:500}
+.fg label small{font-weight:400;color:var(--mfg)}
+.lock{border-color:color-mix(in srgb,var(--fora) 55%,var(--border))}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.sw input{appearance:none;width:36px;height:20px;border-radius:999px;background:var(--seg);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--ok)}.sw input:checked::after{left:18px}
+.dirty{color:var(--fora);font-size:12px;font-weight:500}
+.tip{position:fixed;z-index:65;background:var(--card);border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 30px #0004;padding:10px 12px;min-width:220px;max-width:320px;pointer-events:none;font-size:12px;display:none}
+.tip h4{margin:0 0 2px;font:600 13px Inter}.tip .rt{font-size:13px}.tip .rt b{font-size:14px}.tip .tsub{margin-top:8px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mfg)}.tip .r.sm{font-size:11px;color:var(--mfg);border-top-style:dotted}.tip .r.sm b{font-weight:500;color:var(--fg)}.tip .r{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:3px;margin-top:3px}
+.toast{position:fixed;bottom:84px;right:16px;z-index:80;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 14px;box-shadow:0 8px 24px #0004;font-size:13px}
+.toast.err{border-color:#dc2626}
+.ov{position:fixed;inset:0;background:#000a;z-index:70;display:grid;place-items:center;padding:12px}
+.modal{width:min(720px,100%);max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px}
+.modal h2{margin:0 0 4px;font:600 18px/1.3 Sora,Inter}
+pre.tsv{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:12px;max-height:300px;overflow:auto;white-space:pre}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.btn:focus-visible,.chip:focus-visible,.mi:focus-visible,.si:focus-visible,.stg:focus-visible,.sq:focus-visible,.ib:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+@media(max-width:1100px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cgrid{grid-template-columns:minmax(0,1fr)}.big{font-size:32px}}
+</style>
+<div class="tip" id="tip"></div><div id="modal"></div><div id="drawer"></div><div id="toast"></div>
+<script>
+(function(){const fmt=s=>{try{const d=new Date(s);return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+let P=null;const load=()=>P||(P=fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw{code:'http_'+r.status};return r.json()}).then(D=>{window.__SNAP_LBL='Dados de '+fmt(D.exportedAt);return D}));
+const ro=async()=>{throw{code:'invalid_argument'}};
+window.claude={use:async k=>{if(k==='user')return{canEdit:async()=>false};if(k!=='db')return null;await load().catch(()=>{});
+  return{doc:()=>({set:ro,delete:ro}),collection:c=>({onSnapshot:(cb,err)=>{load().then(D=>cb({metadata:{fromCache:false},docs:Object.entries(D[c]||{}).map(([id,x])=>({id,data:()=>x}))}),e=>err&&err(e));return()=>{}}})}}};})();
+</script><script type="application/json" id="icons">{"house": "\u003cpath d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> \u003cpath d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "bell": "\u003cpath d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> \u003cpath d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "list-checks": "\u003cpath d=\"M13 5h8\" /> \u003cpath d=\"M13 12h8\" /> \u003cpath d=\"M13 19h8\" /> \u003cpath d=\"m3 17 2 2 4-4\" /> \u003cpath d=\"m3 7 2 2 4-4\" />", "triangle-alert": "\u003cpath d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> \u003cpath d=\"M12 9v4\" /> \u003cpath d=\"M12 17h.01\" />", "layout-grid": "\u003crect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> \u003crect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> \u003crect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> \u003crect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "life-buoy": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpath d=\"m4.93 4.93 4.24 4.24\" /> \u003cpath d=\"m14.83 9.17 4.24-4.24\" /> \u003cpath d=\"m14.83 14.83 4.24 4.24\" /> \u003cpath d=\"m9.17 14.83-4.24 4.24\" /> \u003ccircle cx=\"12\" cy=\"12\" r=\"4\" />", "wrench": "\u003cpath d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "calendar-days": "\u003cpath d=\"M8 2v3\" /> \u003cpath d=\"M16 2v3\" /> \u003crect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> \u003cpath d=\"M3 9h18\" /> \u003cpath d=\"M8 13h.01\" /> \u003cpath d=\"M12 13h.01\" /> \u003cpath d=\"M16 13h.01\" /> \u003cpath d=\"M8 17h.01\" /> \u003cpath d=\"M12 17h.01\" /> \u003cpath d=\"M16 17h.01\" />", "clipboard-clock": "\u003cpath d=\"M16 14v2.2l1.6 1\" /> \u003cpath d=\"M16 4h2a2 2 0 0 1 2 2v.832\" /> \u003cpath d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2\" /> \u003ccircle cx=\"16\" cy=\"16\" r=\"6\" /> \u003crect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\" />", "handshake": "\u003cpath d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> \u003cpath d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> \u003cpath d=\"m21 3 1 11h-2\" /> \u003cpath d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> \u003cpath d=\"M3 4h8\" />", "swatch-book": "\u003cpath d=\"M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z\" /> \u003cpath d=\"M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7\" /> \u003cpath d=\"M 7 17h.01\" /> \u003cpath d=\"m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8\" />", "chevron-right": "\u003cpath d=\"m9 18 6-6-6-6\" />", "chevron-down": "\u003cpath d=\"m6 9 6 6 6-6\" />", "folder-kanban": "\u003cpath d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z\" /> \u003cpath d=\"M8 10v4\" /> \u003cpath d=\"M12 10v2\" /> \u003cpath d=\"M16 10v6\" />", "layout-dashboard": "\u003crect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> \u003crect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> \u003crect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> \u003crect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "activity": "\u003cpath d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "target": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003ccircle cx=\"12\" cy=\"12\" r=\"6\" /> \u003ccircle cx=\"12\" cy=\"12\" r=\"2\" />", "message-square-text": "\u003cpath d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" /> \u003cpath d=\"M7 11h10\" /> \u003cpath d=\"M7 15h6\" /> \u003cpath d=\"M7 7h8\" />", "info": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpath d=\"M12 16v-4\" /> \u003cpath d=\"M12 8h.01\" />", "building-2": "\u003cpath d=\"M10 12h4\" /> \u003cpath d=\"M10 8h4\" /> \u003cpath d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> \u003cpath d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> \u003cpath d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "hard-hat": "\u003cpath d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /> \u003cpath d=\"M14 6a6 6 0 0 1 6 6v3\" /> \u003cpath d=\"M4 15v-3a6 6 0 0 1 6-6\" /> \u003crect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />", "file-text": "\u003cpath d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> \u003cpath d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> \u003cpath d=\"M10 9H8\" /> \u003cpath d=\"M16 13H8\" /> \u003cpath d=\"M16 17H8\" />", "shield": "\u003cpath d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "users": "\u003cpath d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> \u003cpath d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> \u003cpath d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> \u003ccircle cx=\"9\" cy=\"7\" r=\"4\" />", "panel-left": "\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> \u003cpath d=\"M9 3v18\" />", "search": "\u003cpath d=\"m21 21-4.34-4.34\" /> \u003ccircle cx=\"11\" cy=\"11\" r=\"8\" />", "sun": "\u003ccircle cx=\"12\" cy=\"12\" r=\"4\" /> \u003cpath d=\"M12 2v2\" /> \u003cpath d=\"M12 20v2\" /> \u003cpath d=\"m4.93 4.93 1.41 1.41\" /> \u003cpath d=\"m17.66 17.66 1.41 1.41\" /> \u003cpath d=\"M2 12h2\" /> \u003cpath d=\"M20 12h2\" /> \u003cpath d=\"m6.34 17.66-1.41 1.41\" /> \u003cpath d=\"m19.07 4.93-1.41 1.41\" />", "moon": "\u003cpath d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "circle-plus": "\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpath d=\"M8 12h8\" /> \u003cpath d=\"M12 8v8\" />", "x": "\u003cpath d=\"M18 6 6 18\" /> \u003cpath d=\"m6 6 12 12\" />", "check": "\u003cpath d=\"M20 6 9 17l-5-5\" />", "copy": "\u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> \u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "list": "\u003cpath d=\"M3 5h.01\" /> \u003cpath d=\"M3 12h.01\" /> \u003cpath d=\"M3 19h.01\" /> \u003cpath d=\"M8 5h13\" /> \u003cpath d=\"M8 12h13\" /> \u003cpath d=\"M8 19h13\" />", "grid-3x3": "\u003crect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> \u003cpath d=\"M3 9h18\" /> \u003cpath d=\"M3 15h18\" /> \u003cpath d=\"M9 3v18\" /> \u003cpath d=\"M15 3v18\" />", "lock": "\u003crect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/>\u003cpath d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "settings": "\u003cpath d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/>\u003ccircle cx=\"12\" cy=\"12\" r=\"3\"/>", "trophy": "\u003cpath d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/>\u003cpath d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/>\u003cpath d=\"M4 22h16\"/>\u003cpath d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/>\u003cpath d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/>\u003cpath d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>", "trash": "\u003cpath d=\"M3 6h18\"/>\u003cpath d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/>\u003cpath d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/>", "chart": "\u003cpath d=\"M3 3v16a2 2 0 0 0 2 2h16\"/>\u003cpath d=\"m19 9-5 5-4-4-3 3\"/>", "eye": "\u003cpath d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/>\u003ccircle cx=\"12\" cy=\"12\" r=\"3\"/>", "pencil": "\u003cpath d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>\u003cpath d=\"m15 5 4 4\"/>", "chevron-left": "\u003cpath d=\"m15 18-6-6 6-6\" />"}</script>
+<script>
+{
+const IC=JSON.parse(document.getElementById('icons').textContent);
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+const $=id=>document.getElementById(id);
+const CK='https://zr3-checklist.com.br';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls_=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const nf=(n,d=0)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const np=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2});
+const sg=n=>n>0?'+'+np(n):n<0?'−'+np(-n):'0';
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const SETORES=['Projetos','Comercial','Obras'];
+const SC={Projetos:'var(--sP)',Comercial:'var(--sC)',Obras:'var(--sO)'};
+const SH={Projetos:'q',Comercial:'c',Obras:'d'};
+function shp(setor,fill,stroke,dash){const a=`fill="${fill}" stroke="${stroke}" stroke-width="${stroke==='none'?0:2}"${dash?' stroke-dasharray="2.2 1.8"':''}`;const k=SH[setor]||'q';
+  return k==='c'?`<circle cx="6.5" cy="6.5" r="5.5" ${a}/>`:k==='d'?`<polygon points="6.5,0.6 12.4,6.5 6.5,12.4 0.6,6.5" ${a}/>`:`<rect x="1" y="1" width="11" height="11" rx="1.5" ${a}/>`}
+const mk=(setor,fill,stroke,dash)=>`<svg class="mk" viewBox="0 0 13 13" aria-hidden="true">${shp(setor,fill,stroke||'none',dash)}</svg>`;
+const DEF={ano:2027,tol:[30,90,120,180],showBonus:true};
+const DEFB={pesos:[30,30,30,10],c1:[50,80,100,120]};
+const DEFP={base2:null,base3:null,mult:[1,1.25,1.375,1.5],dist:[14,12,10,8],ref:0,meses:Array.from({length:15},()=>({saldo:null,fat:null,dist:null}))};
+const ST={ok:'No prazo',tol:'Na tolerância',fora:'Fora da tolerância',penp:'Penalidade parcial',pent:'Penalidade total',venc:'Prazo vencido',prox:'Vence em breve',aberto:'Em aberto'};
+
+/* ---------- datas ---------- */
+const dn=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const todayS=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fd=s=>dn(s)!=null?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4):'—';
+const eom=(y,m)=>Date.UTC(y,m,0)/864e5; // último dia do mês m (1-12)
+
+/* ---------- estado ---------- */
+const S={metas:new Map(),cat:new Map(),cfg:null,bonAll:{},privAll:{},ano:null,got:{},canEdit:false,db:null,
+  view:'painel',setor:ls_('zr3-metas-setor')||'all',cor:ls_('zr3-metas-cor')==='situacao'?'situacao':'setor',bcrit:'geral',bset:ls_('zr3-metas-bset')||'emp',emp:'all',st:'all',q:'',hl:null,ctab:'metas',cq:'',cemp:'all',cset:'all',sync:'conn'};
+const anoPad=()=>+(S.cfg||{}).ano||DEF.ano;
+const C=()=>{const c=S.cfg||{};return{ano:S.ano||anoPad(),tol:Array.isArray(c.tol)&&c.tol.length===4?c.tol.map(Number):DEF.tol,showBonus:c.showBonus!==false}};
+
+
+/* ---------- regras da planilha ---------- */
+function ptsAt(m,date){const a=S.cat.get(m.ativ);const p=dn(m.prazo),d=dn(date);if(!a||p==null||d==null)return null;
+  const t=C().tol,dl=d-p,F=+a.completa||0,P=+a.parcial||0;return dl<=t[0]?F:dl<=t[1]?P:dl<=t[2]?0:dl<=t[3]?-P:-F}
+function cls(dl){const t=C().tol;return dl<=t[0]?'ok':dl<=t[1]?'tol':dl<=t[2]?'fora':dl<=t[3]?'penp':'pent'}
+const empKey=m=>(m.cod||'')+'|'+(m.emp||'');
+const empLbl=m=>[m.cod,m.emp].filter(Boolean).join(' · ')||'Sem empreendimento';
+const ovr=v=>v!==''&&v!=null&&isFinite(+v)?+v:null;
+function rows(){const T=dn(todayS()),Y=C().ano;return[...S.metas.values()].filter(m=>anoDe(m)===Y).map(m=>{const a=S.cat.get(m.ativ)||null,p=dn(m.prazo),vo=ovr(m.vale),po=ovr(m.pts),disp=vo??(a?+a.completa||0:0);
+  const done=dn(m.fim)!=null&&p!=null,hasEst=!done&&dn(m.est)!=null&&p!=null;let st,ganho=null,prev=null,dl=null;
+  if(done){dl=dn(m.fim)-p;st=cls(dl);ganho=po??ptsAt(m,m.fim)}
+  else if(hasEst){dl=dn(m.est)-p;st=cls(dl);prev=ptsAt(m,m.est)}
+  else if(p!=null&&T>p)st='venc';else if(p!=null&&p-T<=30)st='prox';else st='aberto';
+  const over=!done&&p!=null&&T>p,soon=!done&&p!=null&&p>=T&&p-T<=30;
+  return{...m,a,disp,manual:po!=null||vo!=null,setor:a?.setor||'—',done,hasEst,st,ganho,prev,dl,over,soon,pot:over?ptsAt(m,todayS()):null,due:p,days:p!=null?p-T:null}})
+  .sort((x,y)=>(x.due??9e9)-(y.due??9e9)||String(x.cod).localeCompare(String(y.cod))||String(x.a?.nome).localeCompare(String(y.a?.nome)))}
+const sum=(a,f)=>a.reduce((s,x)=>s+(+f(x)||0),0);
+const anoDe=m=>+m.ano||(dn(m.prazo)!=null?+m.prazo.slice(0,4):anoPad());
+const catAno=a=>a.ano==null||+a.ano===C().ano;
+function anos(){const y=new Set([anoPad(),C().ano]);S.metas.forEach(m=>y.add(anoDe(m)));Object.keys(S.bonAll).forEach(k=>y.add(+k));return[...y].filter(x=>x>2000).sort((a,b)=>b-a)}
+const anoSel=()=>`<select class="sel" id="fAno" aria-label="Ano" style="font-weight:600">${anos().map(y=>`<option value="${y}"${y===C().ano?' selected':''}>${y}</option>`).join('')}</select>`;
+function piece(r,T){if(r==null||!isFinite(r))return null;if(r<T[0])return Math.max(0,r/T[0]);for(let i=0;i<3;i++)if(r<T[i+1])return i+1+(r-T[i])/(T[i+1]-T[i]);return 4}
+function distLvl(d,T){if(d==null||!isFinite(d))return null;return d>T[0]?0:d>T[1]?1:d>T[2]?2:d>T[3]?3:4}
+function c1Ratio(R,m,ano){const tot=sum(R,x=>x.disp);if(!tot)return null;const e=eom(ano,m);return sum(R.filter(x=>x.done&&dn(x.fim)<=e),x=>x.ganho)/tot}
+const CKS=['Obras','Projetos','Comercial','Demais'];const CKL={Obras:'Obras',Projetos:'Projetos',Comercial:'Comercial',Demais:'Demais setores'};
+const DEFCK=[8,9,9.5,9.75];
+const p5=p=>Array.isArray(p)&&p.length===5?p.map(Number):Array.isArray(p)&&p.length===4?[+p[0],0,+p[1],+p[2],+p[3]]:null;
+const B=()=>{const b=S.bonAll[C().ano]||{};return{pesos:p5(b.pesos)||(C().ano>=2027?[20,10,30,30,10]:[30,0,30,30,10]),c1:Array.isArray(b.c1)&&b.c1.length===4?b.c1.map(Number):(C().ano>=2027?[50,80,90,100]:DEFB.c1),mult:Array.isArray(b.mult)&&b.mult.length===4?b.mult.map(Number):DEFP.mult,dist:Array.isArray(b.dist)&&b.dist.length===4?b.dist.map(Number):DEFP.dist,ck:Array.isArray(b.ck)&&b.ck.length===4?b.ck.map(Number):DEFCK,ref:+b.ref||0,meses:Array.isArray(b.meses)?b.meses:[],at:b.updatedAt||''}};
+const hasCk=x=>!!(x&&x.ck&&CKS.some(s=>x.ck[s]!=null&&x.ck[s]!==''));
+const hasD=x=>!!(x&&(x.l2!=null||x.l3!=null||x.l4!=null||hasCk(x)));
+function ckLvl(n,T){if(n==null||n===''||!isFinite(+n))return null;n=+n;return n>=T[3]?4:n>=T[2]?3:n>=T[1]?2:n>=T[0]?1:0}
+function ckOf(x,T,set){if(!hasCk(x))return{l:null,n:null};if(set&&set!=='emp'){const n=x.ck[set];return n==null||n===''?{l:null,n:null}:{l:ckLvl(n,T),n:+n}}
+  const ns=CKS.map(s=>x.ck[s]).filter(n=>n!=null&&n!==''&&isFinite(+n)).map(Number);if(!ns.length)return{l:null,n:null};return{l:ns.map(n=>ckLvl(n,T)).reduce((a,v)=>a+v,0)/ns.length,n:ns.reduce((a,v)=>a+v,0)/ns.length}}
+function refMonth(b,ano){if(b.ref)return b.ref;let r=0;b.meses.forEach((x,i)=>{if(i<15&&(hasD(x)||(i>=12&&x&&x.p1!=null)))r=i+1});
+  const t=todayS(),tm=(+t.slice(0,4)-ano)*12+(+t.slice(5,7));if(tm>12)r=Math.max(r,Math.min(tm,15));else if(!r)r=Math.max(0,tm);return r}
+function bonusSeries(R,set){set=set||S.bset;const c=C(),b=B(),ref=refMonth(b,c.ano),w=b.pesos.map(x=>x/100),T1=b.c1.map(x=>x/100),useCk=w[1]>0;const out=[];
+  const tot=sum(R,x=>x.disp);let lastX={};
+  for(let m=1;m<=ref;m++){let x=b.meses[m-1]||{};if(hasD(x))lastX=x;else if(hasD(lastX))x={...lastX,p1:x.p1??null,carry:1};
+    const r1=x.p1!=null&&tot?x.p1/tot:c1Ratio(R,m,c.ano),l1=piece(r1,T1),ck=useCk?ckOf(x,b.ck,set):{l:null,n:null};
+    const L=[l1,ck.l,x.l2??null,x.l3??null,x.l4??null],Cc=L.map((l,i)=>l==null?0:l*w[i]);
+    out.push({m,carry:!!x.carry,r1,ckN:ck.n,r2:x.r2??null,r3:x.r3??null,d4:x.d4??null,L,C:Cc,sal:Cc.reduce((a,v)=>a+v,0)})}return{ref,out,w,useCk}}
+
+
+/* ---------- menu (espelho do Cheki) ---------- */
+const MENU=[[null,[['Home','house','/home'],['Notificações','bell','/notifications','99+']]],
+['Checklist',[['Checklists','list-checks','/checklist/applied'],['Não Conformidades','triangle-alert','/task-errors'],['Painéis','layout-grid','/panels']]],
+['Chamados internos',[['Chamados','life-buoy','/tickets']]],['SAC',[['Chamados externos','wrench','/external-tickets']]],
+['Gestão',[['Reuniões','calendar-days','/meetings'],['Planejamento','clipboard-clock','/planning']]],
+['Vendas',[['Vendas','handshake','/sales'],['Personalização','swatch-book',null,null,[['1ª etapa · Infraestrutura','/customization/stage-1'],['2ª etapa · Revestimentos','/customization/stage-2'],['3ª etapa · Acabamentos','/customization/stage-3'],['Tabela geral da obra','/customization/general-table'],['Configurações','/customization/settings']]]]],
+['Qualidade',[['Controle de Documentos','folder-kanban','/revision-control']]],
+['Dashboards',[['Dashboard','layout-dashboard',null],['Métricas','activity','/metrics']]],
+['Outros',[['Metas','target',null,null,'metas'],['Comentários','message-square-text','/comments'],['Sobre','info','/about']]],
+['Configurações',[['Empreendimentos','building-2','/enterprises'],['Empreiteiras','hard-hat','/settings/contractors'],['Templates','file-text','/checklist/templates'],['Cargos e Setores','shield','/settings/roles-and-sectors'],['Usuários','users','/settings/users'],['Modelo de contrato','file-text','/settings/contract-template']]]];
+const open_={Metas:true,'Personalização':false};
+function metasSub(){return[['painel','Painel de metas'],['bonificacao','Bonificação'],['como','Como funciona'],...(S.canEdit?[['configuracoes','Configurações','lock']]:[])]}
+function renderNav(){$('nav').innerHTML=MENU.map(([g,items])=>(g?`<div class="gl">${g}</div>`:'')+items.map(([t,i,h,b,sub])=>{
+  if(sub){const o=open_[t];const list=sub==='metas'?metasSub().map(([v,l,x])=>`<a class="si${S.view===v?' on':''}" href="#${v}"${S.view===v?' aria-current="page"':''}>${l}${x?ic(x):''}</a>`)
+      :sub.map(([st,sh])=>`<a class="si" href="${CK}${sh}" target="_blank" rel="noopener">${st}</a>`);
+    return`<button class="mi" data-act="grp" data-g="${t}" aria-expanded="${!!o}" title="${t}">${ic(i)}<span class="lbl">${t}</span><span class="chev">${ic(o?'chevron-down':'chevron-right')}</span></button>`+(o?`<div class="sub">${list.join('')}</div>`:'')}
+  if(!h)return`<button class="mi" title="Abra no Cheki" disabled style="cursor:default">${ic(i)}<span class="lbl">${t}</span><span class="chev">${ic('chevron-right')}</span></button>`;
+  return`<a class="mi" href="${CK}${h}" target="_blank" rel="noopener" title="${t}">${ic(i)}<span class="lbl">${t}</span>${b?`<span class="badge">${b}</span>`:''}</a>`}).join('')).join('')}
+
+/* ---------- tema / menu lateral ---------- */
+const root=document.documentElement;let themeSel=ls_('zr3-metas-tema')||'';
+function hostDark(){const t=root.dataset.theme||'';if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
+const curDark=()=>themeSel?themeSel==='dark':hostDark();
+function applyTheme(){document.body.classList.toggle('tl',themeSel==='light');document.body.classList.toggle('td',themeSel==='dark');const b=$('themeBtn');b.innerHTML=ic(curDark()?'moon':'sun');b.setAttribute('aria-label',curDark()?'Tema escuro — mudar para claro':'Tema claro — mudar para escuro');drawAll()}
+const themeObs=new MutationObserver(applyTheme);themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+if(ls_('zr3-metas-mini')==='1'&&innerWidth>900)$('app').classList.add('mini');
+
+/* ---------- utilidades de UI ---------- */
+let toastT;function toast(msg,err){const t=$('toast');t.innerHTML=`<div class="toast${err?' err':''}" role="status">${esc(msg)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>t.innerHTML='',err?6000:2200)}
+function setSync(s,txt){S.sync=s;const el=$('sync');if(el){el.className='sync'+(s==='on'?' on':s==='warn'?' warn':'');el.innerHTML=`<i></i><span>${esc(txt||'')}</span>`}S.syncTxt=txt}
+const syncHtml=()=>`<span class="sync${S.sync==='on'?' on':S.sync==='warn'?' warn':''}" id="sync"><i></i><span>${esc(S.syncTxt||'Conectando…')}</span></span>`;
+const pill=(st,pv,txt)=>`<span class="pill d-${st}${pv?' pv':''}">${esc(txt||(pv?'Previsão · ':'')+ST[st])}</span>`;
+const draws=new Set();const ro=new ResizeObserver(es=>es.forEach(e=>e.target._draw&&e.target._draw()));
+function drawAll(){draws.forEach(s=>{if(s.isConnected)s._draw();else{draws.delete(s);ro.unobserve(s)}})}
+function hookDraw(el,fn){el._draw=fn;draws.add(el);ro.observe(el);fn()}
+function tipShow(e,html){const t=$('tip');t.innerHTML=html;t.style.display='block';const r=t.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px'}
+const tipHide=()=>{$('tip').style.display='none'};
+
+/* =================== PAINEL =================== */
+function filtered(R){return R.filter(r=>(S.setor==='all'||r.setor===S.setor)&&(S.emp==='all'||empKey(r)===S.emp))}
+function viewPainel(){const c=C(),all=rows(),R=filtered(all);
+  const emps=[...new Map(all.map(r=>[empKey(r),r])).values()].sort((a,b)=>String(a.cod).localeCompare(String(b.cod)));
+  if(S.emp!=='all'&&!emps.some(e=>empKey(e)===S.emp))S.emp='all';
+  const tot=sum(R,r=>r.disp),got=sum(R.filter(r=>r.done),r=>r.ganho),done=R.filter(r=>r.done),over=R.filter(r=>r.over),soon=R.filter(r=>r.soon);
+  const pen=sum(done.filter(r=>r.ganho<0),r=>-r.ganho);
+  const nextR=R.filter(r=>!r.done&&r.due!=null&&r.days>=0)[0];
+  const k=(l,v,s,bar,icn)=>`<div class="box"><div class="kl">${icn?ic(icn):''}${l}</div><div class="kv">${v}</div><div class="ks">${s}</div>${bar||''}</div>`;
+  const barG=tot?`<div class="kb"><i style="width:${Math.max(0,got)/tot*100}%;background:var(--ok)"></i></div>`:'';
+  let h=`<h1>Metas gerais ${c.ano}</h1>
+  <p class="desc">Como a empresa está em relação às metas do ano, por setor e por empreendimento. Cada meta vale a pontuação completa se for concluída até ${c.tol[0]} dias depois do prazo, a parcial até ${c.tol[1]} dias, nada até ${c.tol[2]} dias e passa a descontar pontos depois disso.</p>
+  <div class="row">${anoSel()}${['all',...SETORES].map(s=>`<button class="stg${S.setor===s?' on':''}" data-act="setor" data-v="${s}">${s==='all'?'Todos os setores':`${mk(s,SC[s])}${s}`}</button>`).join('')}
+    <select class="sel" id="fEmp" aria-label="Empreendimento"><option value="all">Todos os empreendimentos</option>${emps.map(e=>`<option value="${esc(empKey(e))}"${S.emp===empKey(e)?' selected':''}>${esc(empLbl(e))}</option>`).join('')}</select>
+    ${syncHtml()}</div>`;
+  if(!all.length&&!S.got.metas)return h+`<div class="box empty">Carregando metas…</div>`;
+  if(!all.length){return h+`<div class="box empty">Nenhuma meta cadastrada ainda.${S.canEdit?` <a href="#configuracoes">Cadastrar em Configurações</a>.`:''}</div>`}
+  h+=`<div class="kpis">
+   ${k('Pontos obtidos',`${sg(got)} <small>de ${np(tot)}</small>`,tot?`${nf(got/tot*100,1)}% dos pontos disponíveis${pen?` · ${np(pen)} de penalidade`:''}`:'—',barG,'trophy')}
+   ${k('Metas concluídas',`${done.length} <small>de ${R.length}</small>`,`${done.filter(r=>r.st==='ok').length} no prazo · ${done.filter(r=>r.st==='tol').length} na tolerância`,'','check')}
+   ${k('Próximos 30 dias',`${soon.length} <small>${soon.length===1?'meta':'metas'}</small>`,soon.length?`${np(sum(soon,r=>r.disp))} ${sum(soon,r=>r.disp)===1?'ponto':'pontos'} em jogo`:nextR?`próxima: ${fd(nextR.prazo)} · ${esc(nextR.a?.nome||'')}`:'nenhuma meta a vencer','','calendar-days')}
+   ${k('Prazo vencido sem conclusão',`${over.length} <small>${over.length===1?'meta':'metas'}</small>`,over.length?`${np(sum(over,r=>r.disp))} pontos · ainda valem ${sg(sum(over,r=>Math.max(0,r.pot??0)))} se concluídas hoje`:'nenhuma em atraso','','triangle-alert')}
+  </div>`;
+  const bon=c.showBonus,b=B();
+  h+=`<div class="grid2"><div class="box"><div class="h2">Pontuação acumulada em ${c.ano}</div>
+    <p class="hp">Pontos que vencem até cada data (área cinza) contra os pontos já conquistados, até março de ${c.ano+1} (fechamento, quando as metas do ano ainda podem ser validadas).${bon?' As linhas tracejadas são as faixas do critério 1 da bonificação, calculadas sobre o total da empresa.':''}</p>
+    <div class="leg"><span><i style="background:color-mix(in srgb,var(--mfg) 30%,transparent)"></i>Pontos com prazo até a data</span><span><i class="ln" style="border-color:var(--ok)"></i>Obtidos</span><span><i class="ln d" style="border-color:var(--tol)"></i>Obtidos + previstos</span></div>
+    <div class="fig" id="figCum"><svg role="img" aria-label="Gráfico de pontuação acumulada no ano"></svg></div></div>
+   <div class="box"><div class="h2">Por setor</div><p class="hp">Pontos de cada setor e situação.</p>
+    ${SETORES.filter(s=>S.setor==='all'||S.setor===s).map(s=>{const X=R.filter(r=>r.setor===s),d=sum(X,r=>r.disp),o=sum(X.filter(r=>r.done),r=>Math.max(0,r.ganho)),g=sum(X.filter(r=>r.done),r=>r.ganho),
+       pv=sum(X.filter(r=>r.hasEst),r=>r.disp),lost=sum(X.filter(r=>r.done),r=>r.disp-Math.max(0,r.ganho)),ab=d-o-pv-lost;
+       const seg=(v,col)=>v>0&&d?`<i style="width:${v/d*100}%;background:${col}"></i>`:'';
+       return`<div class="sec"><div class="t"><span style="color:var(--fg);font-size:14px;font-weight:600">${mk(s,SC[s])}${s}</span><span>${sg(g)} de ${np(d)} pts · ${X.filter(r=>r.done).length}/${X.length} metas</span></div>
+       <div class="sbar">${seg(o,'var(--ok)')}${seg(pv,'var(--tol)')}${seg(lost,'var(--pent)')}${seg(ab,'var(--aberto)')}</div>
+       <div class="leg"><span><i style="background:var(--ok)"></i>Obtidos ${np(o)}</span><span><i style="background:var(--tol)"></i>Previstos ${np(pv)}</span><span><i style="background:var(--pent)"></i>Perdidos ${np(lost)}</span><span><i style="background:var(--aberto)"></i>Em aberto ${np(Math.max(0,ab))}</span></div></div>`}).join('')}
+   </div></div>`;
+  // mapa
+  const EMP=[...new Map(R.map(r=>[empKey(r),r])).values()].sort((a,b)=>String(a.cod).localeCompare(String(b.cod))),cm=(()=>{const t=todayS();return+t.slice(0,4)===c.ano?+t.slice(5,7):0})();
+  const cor=S.cor;
+  h+=`<div class="box" style="margin-bottom:12px"><div class="row" style="margin:0;justify-content:space-between"><div class="h2">Mapa de metas · empreendimento × mês do prazo</div>
+   <div class="pseg" role="group" aria-label="Cor do mapa"><span class="meta" style="align-self:center;padding:0 6px">Cor por</span><button data-act="cor" data-v="setor" class="${cor==='setor'?'on':''}" aria-pressed="${cor==='setor'}">Setor</button><button data-act="cor" data-v="situacao" class="${cor==='situacao'?'on':''}" aria-pressed="${cor==='situacao'}">Situação</button></div></div>
+   <p class="hp">Cada símbolo é uma meta e o formato indica o setor. Passe o mouse para ver os detalhes; clique para achá-la na lista.</p>
+   <div class="leg" style="margin-bottom:4px">${SETORES.map(x=>`<span>${mk(x,cor==='setor'?SC[x]:'var(--mfg)')}${x}</span>`).join('')}</div>
+   <div class="leg" style="margin-bottom:6px">${cor==='setor'?`<span>${mk('Projetos','var(--mfg)')}Concluída</span><span>${mk('Projetos','none','var(--mfg)')}Em aberto</span><span>${mk('Projetos','none','var(--mfg)',1)}Previsão</span><span>${mk('Projetos','none','var(--venc)')}Prazo vencido</span>`
+     :`<span>${mk('Projetos','var(--ok)')}No prazo</span><span>${mk('Projetos','var(--tol)')}Na tolerância</span><span>${mk('Projetos','var(--fora)')}Fora da tolerância</span><span>${mk('Projetos','var(--pent)')}Penalidade</span><span>${mk('Projetos','var(--aberto)')}Em aberto</span><span>${mk('Projetos','none','var(--prox)')}Vence em 30 dias</span><span>${mk('Projetos','none','var(--venc)')}Prazo vencido</span><span>${mk('Projetos','none','var(--tol)',1)}Previsão</span>`}</div>
+   <div class="mapw${S.hl?' dim':''}"><div class="map" id="map"><div class="mh e">Empreendimento</div>${MS.map((m,i)=>`<div class="mh${cm===i+1?' cur':''}">${m}</div>`).join('')}
+   ${EMP.map((e,ei)=>{const L=ei===EMP.length-1?' last':'';const X=R.filter(r=>empKey(r)===empKey(e));const fora=X.filter(r=>r.due==null||+String(r.prazo).slice(0,4)!==c.ano);
+     return`<div class="e${L}" title="${esc(empLbl(e))}"><b>${esc(e.cod||'')}</b>${esc(e.emp||'')}${fora.length?` <span class="mut">(+${fora.length} fora de ${c.ano})</span>`:''}</div>`+MS.map((_,i)=>`<div class="${L}${cm===i+1?' cur':''}">${X.filter(r=>r.due!=null&&+r.prazo.slice(0,4)===c.ano&&+r.prazo.slice(5,7)===i+1).map(sqHtml).join('')}</div>`).join('')}).join('')}
+   </div></div></div>`;
+  h+=listHtml(R);
+  h+=`<p class="foot">Regras iguais às da planilha Metas Gerais ${c.ano}: a pontuação depende de quantos dias depois do prazo a meta foi concluída (${c.tol.join(' / ')} dias). “Previsão” usa a data estimada e não soma pontos. Os valores em R$ da bonificação ficam só na área de configurações.</p>`;
+  return h}
+function sqHtml(r){let f,st,d=0;
+  if(S.cor==='setor'){const c=SC[r.setor]||'var(--aberto)';if(r.done){f=c;st='none'}else if(r.over&&!r.hasEst){f='none';st='var(--venc)'}else{f='none';st=c;d=r.hasEst}}
+  else{const c=`var(--${r.st})`;if(r.done){f=c;st='none'}else if(r.hasEst){f='none';st=c;d=1}else if(r.st==='venc'||r.st==='prox'){f='none';st=c}else{f='var(--aberto)';st='none'}}
+  return`<button class="sq${S.hl===r.id?' hl':''}" data-sq="${esc(r.id)}" aria-label="${esc((r.a?.nome||'Meta')+' · '+r.setor+' — '+fd(r.prazo))}"><svg viewBox="0 0 13 13" aria-hidden="true">${shp(r.setor,f,st,d)}</svg></button>`}
+function listHtml(R){const cnt={all:R.length,aberto:R.filter(r=>!r.done).length,soon:R.filter(r=>r.soon).length,done:R.filter(r=>r.done).length,over:R.filter(r=>r.over).length,prev:R.filter(r=>r.hasEst).length};
+  const F={all:()=>1,aberto:r=>!r.done,soon:r=>r.soon,done:r=>r.done,over:r=>r.over,prev:r=>r.hasEst};if(!F[S.st])S.st='all';
+  const q=S.q.trim().toLowerCase();const L=R.filter(F[S.st]).filter(r=>!q||[r.cod,r.emp,r.a?.nome,r.setor,r.obs,r.a?.vinculo].join(' ').toLowerCase().includes(q));
+  const lab={all:'Todas',aberto:'Em aberto',soon:'Próximos 30 dias',done:'Concluídas',over:'Prazo vencido',prev:'Com previsão'};
+  let h=`<div class="box" style="padding:0;border:0;background:none"><div class="row" style="margin:0 0 8px"><div class="h2">Lista de metas</div><button class="btn ml" data-act="copy">${ic('copy')}Copiar tabela</button></div>
+  <div class="chips">${Object.keys(lab).map(k=>`<button class="chip" data-act="st" data-v="${k}" aria-pressed="${S.st===k}">${lab[k]} <span class="c">${cnt[k]}</span></button>`).join('')}
+  <input class="q ml" id="q" type="search" placeholder="Buscar meta, empreendimento…" value="${esc(S.q)}" aria-label="Buscar metas"></div>`;
+  if(!L.length)return h+`<div class="tw"><div class="empty">Nenhuma meta neste filtro.</div></div></div>`;
+  let g='';h+=`<div class="tw"><table class="lt stack"><thead><tr><th>Prazo</th><th>Empreendimento</th><th>Atividade</th><th>Setor</th><th class="num">Vale</th><th>Conclusão</th><th class="num">Pontuação</th><th>Situação</th></tr></thead><tbody>`;
+  L.forEach(r=>{const gk=r.due==null?'sem':r.prazo.slice(0,7);if(gk!==g){g=gk;const X=L.filter(x=>(x.due==null?'sem':x.prazo.slice(0,7))===gk);
+      h+=`<tr class="gh"><td colspan="8">${gk==='sem'?'Sem prazo':cap(MES[+gk.slice(5,7)-1])+' de '+gk.slice(0,4)} <span>· ${X.length} ${X.length===1?'meta':'metas'} · ${np(sum(X,x=>x.disp))} pts</span></td></tr>`}
+    const res=r.done?`<span class="${r.ganho>0?'pos':r.ganho<0?'neg':'mut'}">${sg(r.ganho)}</span>${r.manual?`<div class="as" title="Pontuação definida manualmente (validação)">validada</div>`:''}`:r.hasEst?`<span class="mut">(${sg(r.prev)})</span>`:r.over?`<span class="mut" title="Pontos se for concluída hoje">vale ${sg(r.pot??0)} hoje</span>`:'<span class="mut">—</span>';
+    const conc=r.done?fd(r.fim):r.hasEst?`<span class="mut">prev. ${fd(r.est)}</span>`:'—';
+    const sit=r.done||r.hasEst?pill(r.st,r.hasEst):r.st==='prox'?pill('prox',0,r.days===0?'Vence hoje':`Vence em ${r.days} ${r.days===1?'dia':'dias'}`):r.st==='venc'?pill('venc',0,`Vencida há ${-r.days} ${r.days===-1?'dia':'dias'}`):pill('aberto');
+    h+=`<tr data-row="${esc(r.id)}"${S.hl===r.id?' class="flash"':''}><td data-l="Prazo" class="num" style="text-align:left!important">${fd(r.prazo)}</td><td data-l="Empreend."><span class="tag">${esc(r.cod||'—')}</span> ${esc(r.emp||'')}</td>
+      <td data-l="Atividade"><div class="an">${esc(r.a?.nome||'Atividade não encontrada')}</div><div class="as">${esc([r.a?.tipo,r.a?.vinculo&&r.a.vinculo!=='Nenhum'?r.a.vinculo:''].filter(Boolean).join(' · '))}${r.obs?` · ${esc(r.obs)}`:''}</div></td>
+      <td data-l="Setor">${esc(r.setor)}</td><td data-l="Vale" class="num">${np(r.disp)}</td><td data-l="Conclusão">${conc}</td><td data-l="Pontuação" class="num">${res}</td><td data-l="Situação">${sit}</td></tr>`});
+  return h+`</tbody></table></div></div>`}
+function drawCum(svg){const c=C(),R=filtered(rows()),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const narrow=W<520;
+  const y0=dn(c.ano+'-01-01'),y1=dn((c.ano+1)+'-03-31')+1,yE=dn((c.ano+1)+'-01-01'),T=dn(todayS()),tot=sum(R,r=>r.disp);const pl=34,pr=narrow?40:70,pt=10,pb=24,few=W<760;
+  const b=B(),tiers=c.showBonus&&S.setor==='all'&&S.emp==='all'?b.c1.map((p,i)=>({v:tot*p/100,l:`+${i+1} sal.`})):[];
+  const ymax=Math.max(tot,1)*1.06,X=d=>pl+(Math.min(Math.max(d,y0),y1)-y0)/(y1-y0)*(W-pl-pr),Y=v=>H-pb-(Math.max(v,0)/ymax)*(H-pt-pb);
+  const step=(ev,end)=>{ev=ev.slice().sort((a,b)=>a.d-b.d);let s=ev.filter(e=>e.d<y0).reduce((a,e)=>a+e.v,0),p=`M${X(y0)},${Y(s)}`;ev.filter(e=>e.d>=y0&&e.d<y1&&e.d<=end).forEach(e=>{s+=e.v;p+=`H${X(e.d)}V${Y(s)}`});return{p:p+`H${X(end)}`,s}};
+  const dEv=R.filter(r=>r.due!=null).map(r=>({d:r.due,v:r.disp})),oEv=R.filter(r=>r.done).map(r=>({d:dn(r.fim),v:r.ganho})),pEv=oEv.concat(R.filter(r=>r.hasEst).map(r=>({d:dn(r.est),v:r.prev||0})));
+  const dS=step(dEv,y1),oEnd=Math.min(Math.max(T,y0),y1),oS=step(oEv,oEnd),pS=step(pEv,y1);
+  const yt=[];const stp=tot>60?20:tot>25?10:5;for(let v=0;v<=ymax;v+=stp)yt.push(v);
+  let s=yt.map(v=>`<line class="gl2" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('');
+  s+=`<rect x="${X(yE)}" y="${pt}" width="${X(y1)-X(yE)}" height="${H-pb-pt}" fill="color-mix(in srgb,var(--mfg) 9%,transparent)"/><text class="ax" x="${(X(yE)+X(y1))/2}" y="${H-pb-8}" text-anchor="middle" style="font-weight:600">${X(y1)-X(yE)>90?'fechamento '+(c.ano+1):X(y1)-X(yE)>44?(c.ano+1):''}</text>`;
+  s+=Array.from({length:15},(_,i)=>i).map(i=>(few&&i%2)?'':`<text class="ax" x="${X(Date.UTC(c.ano,i,1)/864e5)+2}" y="${H-6}"${i>11?' style="font-weight:600"':''}>${MS[i%12]}</text>`).join('');
+  s+=`<path d="${dS.p}V${Y(0)}H${X(y0)}Z" fill="color-mix(in srgb,var(--mfg) 18%,transparent)" stroke="color-mix(in srgb,var(--mfg) 55%,transparent)" stroke-width="1"/>`;
+  tiers.forEach(t=>{if(t.v<=ymax&&Math.abs(Y(t.v)-Y(dS.s))>13)s+=`<line class="tier" x1="${pl}" x2="${W-pr}" y1="${Y(t.v)}" y2="${Y(t.v)}"/><text class="tl" x="${W-pr+6}" y="${Y(t.v)+4}">${t.l}</text>`;else if(t.v<=ymax)s+=`<line class="tier" x1="${pl}" x2="${W-pr}" y1="${Y(t.v)}" y2="${Y(t.v)}"/><text class="tl" x="${W-pr+6}" y="${Y(t.v)+17}">${t.l}</text>`});
+  if(pEv.length>oEv.length)s+=`<path d="${pS.p}" fill="none" stroke="var(--tol)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  if(T>=y0)s+=`<path d="${oS.p}" fill="none" stroke="var(--ok)" stroke-width="2.5"/>`;
+  if(T>=y0&&T<y1)s+=`<line class="today" x1="${X(T)}" x2="${X(T)}" y1="${pt}" y2="${H-pb}"/><text class="lab" x="${X(T)+4}" y="${pt+10}">hoje</text>`;
+  s+=`<text class="lab" x="${W-pr+6}" y="${Y(dS.s)+4}">${np(dS.s)} pts</text>`;
+  s+=`<line id="cx" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--fg)" opacity="0"/>`;
+  svg.innerHTML=s;
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),d=Math.round(y0+(e.clientX-r.left-pl)/(W-pl-pr)*(y1-y0));if(d<y0||d>=y1){tipHide();return}
+    const at=ev=>ev.filter(x=>x.d<=d).reduce((a,x)=>a+x.v,0),ds=new Date(d*864e5).toISOString().slice(0,10);svg.querySelector('#cx').setAttribute('x1',X(d));svg.querySelector('#cx').setAttribute('x2',X(d));svg.querySelector('#cx').setAttribute('opacity',.35);
+    tipShow(e,`<h4>${fd(ds)}</h4><div class="r"><span>Com prazo até a data</span><b>${np(at(dEv))} pts</b></div>${d<=T?`<div class="r"><span>Obtidos</span><b>${sg(at(oEv))}</b></div>`:''}${pEv.length>oEv.length?`<div class="r"><span>Obtidos + previstos</span><b>${sg(at(pEv))}</b></div>`:''}${tiers.length?(()=>{const ob=at(oEv.filter(x=>x.d<=Math.min(d,T)));return`<div class="tsub">Faixas de salário · metas</div>`+tiers.map((t,i)=>{const f=t.v-ob;return`<div class="r sm"><span style="color:${TC[i]}">${t.l} <span class="mut">(${b.c1[i]}%)</span></span><b>${np(t.v)} pts <span class="mut" style="font-weight:400">${f<=1e-9?'· atingida':'· faltam '+np(f)}</span></b></div>`}).join('')})():''}`)};
+  svg.onmouseleave=()=>{tipHide();svg.querySelector('#cx')?.setAttribute('opacity',0)}}
+
+/* =================== BONIFICAÇÃO =================== */
+const CRIT=[['geral','Todos (somados)',-1],['c1','Cumprimento das metas',0],['ck','Utilização do checklist',1],['c2','Saldo de vendas',2],['c3','Total faturado',3],['c4','Índice de distratos',4]];
+const CN=['Metas','Checklist','Vendas','Faturado','Distratos'];
+const CNF=['Cumprimento das metas','Utilização do checklist','Saldo de vendas','Total faturado','Índice de distratos'];
+const TC=['#e5484d','#f08c3a','#d9a400','#2fa84f'];
+const KC=['var(--k1)','var(--k5)','var(--k2)','var(--k3)','var(--k4)'];
+const NM=15;
+const mLab=(m,ano)=>m<=12?MS[m-1]:MS[m-13]+'/'+String(ano+1).slice(2);
+const mFull=(m,ano)=>m<=12?MES[m-1]:MES[m-13]+' de '+(ano+1);
+const critIdx=k=>CRIT.find(x=>x[0]===k)[2];
+function viewBonus(){const c=C(),b=B();let h=`<h1>Bonificação por resultados ${c.ano}</h1>
+  <p class="desc">Salários adicionais pela média ponderada dos critérios. Cada critério vai de 0 a +4 salários e entra no total pelo seu peso. ${b.pesos[1]>0?'A utilização do checklist tem nota por setor, por isso o total muda conforme o setor escolhido. ':''}O acompanhamento segue até março de ${c.ano+1} (fechamento). <a href="#como">Como funciona</a></p>
+  <div class="row">${anoSel()}${b.pesos[1]>0?`<div class="pseg bsel" role="group" aria-label="Setor">${['emp',...CKS].map(s=>`<button data-act="bset" data-v="${s}" class="${S.bset===s?'on':''}" aria-pressed="${S.bset===s}">${s==='emp'?'Empresa (média)':CKL[s]}</button>`).join('')}</div>`:''}${syncHtml()}${b.at?`<span class="meta">publicado em ${fd(String(b.at).slice(0,10))}</span>`:''}</div>`;
+  if(!c.showBonus&&!S.canEdit)return h+`<div class="box empty">A bonificação ainda não foi publicada neste painel.</div>`;
+  if(!c.showBonus)h+=`<div class="note">${ic('lock')}<span>A bonificação está oculta para os leitores (Configurações → Regras). Só editores veem esta página agora.</span></div>`;
+  const R=rows(),{ref,out,w,useCk}=bonusSeries(R),last=out[out.length-1],sal=last?last.sal:0,full=Math.floor(sal+1e-9),ct=last?last.C:[0,0,0,0,0];
+  const idxs=[0,1,2,3,4].filter(i=>w[i]>0);if(!CRIT.some(x=>x[0]===S.bcrit&&(x[2]<0||w[x[2]]>0)))S.bcrit='geral';const sel=S.bcrit;
+  const who=b.pesos[1]>0?(S.bset==='emp'?' · empresa (média dos setores)':' · '+CKL[S.bset]):'';
+  h+=`<button class="box bk bkt${sel==='geral'?' on':''}" data-act="bcrit" data-v="geral"><div class="bkt1"><div><div class="kl">${ic('trophy')}Salários adicionais ${ref?`até ${mFull(ref,c.ano)}`:''}${esc(who)}</div>
+     <div class="big">${nf(sal,2)} <small style="font:500 15px Inter;color:var(--mfg)">de 4</small></div><div class="ks">${ref?(full?`Faixa atingida: +${full} ${full===1?'salário':'salários'}`:'Nenhuma faixa inteira atingida ainda'):'Ainda não há apuração neste ano.'}</div></div>
+     <div class="bkt2"><div class="stk" aria-label="Contribuição de cada critério">${idxs.map(i=>ct[i]>0?`<i style="width:${ct[i]/4*100}%;background:${KC[i]}" title="${CN[i]}: ${nf(ct[i],2)} sal."></i>`:'').join('')}</div><div class="lvt"><span>0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span></div>
+     <div class="ctb">${idxs.map(i=>`<span><i style="background:${KC[i]}"></i>${CN[i]} <b>${nf(ct[i],2)}</b></span>`).join('')}</div></div></div></button>
+   <div class="bkr" style="--n:${idxs.length}">${idxs.map(i=>{const l=last?last.L[i]:null,k=CRIT.find(x=>x[2]===i)[0];
+     const sub=i===0?(last&&last.r1!=null?`${nf(last.r1*100,1)}% dos pontos disponíveis`:'sem pontos ainda'):i===1?(last&&last.ckN!=null?`nota ${nf(last.ckN,2)} (média 30 dias)`:'sem nota lançada'):i===4?(last&&last.d4!=null?`índice de ${nf(last.d4,1)}%`:'sem apuração'):(last&&last[i===2?'r2':'r3']!=null?`${nf(last[i===2?'r2':'r3']*100,1)}% do alvo anual de +1`:'sem apuração');
+     return`<button class="box bk${sel===k?' on':''}" data-act="bcrit" data-v="${k}" style="--kc:${KC[i]}"><div class="kl"><i class="kdot"></i>${CNF[i]}</div>
+     <div class="kv">${l==null?'—':'+'+nf(l,2)} <small>de 4</small></div><div class="lvl"><i style="width:${(l||0)/4*100}%;background:${KC[i]}"></i></div>
+     <div class="lvt"><span>0</span><span>+1</span><span>+2</span><span>+3</span><span>+4</span></div><div class="ks">${sub}</div>
+     <div class="kcont"><span>Peso ${b.pesos[i]}% · soma ao total</span><b>${l==null?'—':nf(l*w[i],2)+' sal.'}</b></div></button>`}).join('')}</div>`;
+  const desc={geral:`Cada cor é a parte de um critério no total de salários, já multiplicada pelo peso. As linhas mostram o ritmo linear até cada faixa em dezembro; a pontilhada é a tendência do realizado.`,
+    c1:'Pontos obtidos acumulados, em % dos pontos disponíveis no ano, contra o ritmo linear de cada faixa.',
+    ck:`Nota de utilização do checklist (média dos últimos 30 dias no fechamento de cada mês)${S.bset==='emp'?', média dos quatro setores':' do setor '+CKL[S.bset]}. As linhas são as notas mínimas de cada faixa.`,
+    c2:'Saldo de vendas acumulado em % do valor de referência anual de +1 salário, contra o ritmo linear de cada faixa.',
+    c3:'Faturamento acumulado em % do valor de referência anual de +1 salário, contra o ritmo linear de cada faixa.',
+    c4:'Índice de distratos acumulado. Quanto mais baixo, melhor: abaixo de cada linha a empresa entra na faixa correspondente.'}[sel];
+  h+=`<div class="box" style="margin-bottom:12px"><div class="row" style="margin:0 0 6px;justify-content:space-between"><div class="h2">${sel==='geral'?'Desempenho geral por média ponderada':esc(CRIT.find(x=>x[0]===sel)[1])}</div>
+   <div class="pseg bsel" role="group" aria-label="Gráfico">${CRIT.filter(x=>x[2]<0||w[x[2]]>0).map(([k,l])=>`<button data-act="bcrit" data-v="${k}" class="${sel===k?'on':''}" aria-pressed="${sel===k}">${l}</button>`).join('')}</div></div>
+   <p class="hp">${desc}</p>
+   <div class="leg">${sel==='geral'?idxs.map(i=>`<span><i style="background:${KC[i]}"></i>${CN[i]}</span>`).join(''):`<span><i style="background:${KC[critIdx(sel)]}"></i>Real</span>`}${TC.map((t,i)=>`<span><i class="ln" style="border-color:${t}"></i>+${i+1}</span>`).join('')}${sel==='geral'?`<span><i class="ln" style="border-color:var(--fg);border-top-style:dotted"></i>Tendência</span>`:''}<span><i style="background:color-mix(in srgb,var(--mfg) 14%,transparent)"></i>Fechamento</span></div>
+   <div class="fig" id="figBon" style="height:380px"><svg role="img" aria-label="Gráfico do critério selecionado por mês"></svg></div></div>`;
+  h+=`<div class="box"><div class="h2">Evolução mensal</div><p class="hp">Nível de cada critério (0 a +4) e, entre parênteses, quanto ele soma ao total de salários. Mês sem lançamento repete o último mês apurado (marcado com *).</p>`;
+  if(!out.length)h+=`<div class="empty">Sem meses apurados.</div>`;
+  else h+=`<div class="tw"><table class="lt stack"><thead><tr><th>Mês</th>${idxs.map(i=>`<th class="num">${CN[i]}</th>`).join('')}<th class="num">Salários</th></tr></thead><tbody>${out.map(o=>`<tr${o.m>12?' class="fech"':''}><td data-l="Mês">${cap(mFull(o.m,c.ano))}${o.m>12?' <span class="tag">fechamento</span>':''}${o.carry?' <span class="mut">*</span>':''}</td>${idxs.map(i=>{const l=o.L[i];return`<td data-l="${CN[i]}" class="num">${l==null?'<span class="mut">—</span>':`+${nf(l,2)} <span class="mut">(${nf(o.C[i],2)})</span>`}</td>`}).join('')}<td data-l="Salários" class="num"><b>${nf(o.sal,2)}</b></td></tr>`).join('')}</tbody></table></div>`;
+  return h+`</div><p class="foot">Regras completas em <a href="#como">Como funciona</a>.</p>`}
+function critData(sel){const b=B(),{out}=bonusSeries(rows());const lin=k=>Array.from({length:NM},(_,i)=>[i+1,k*Math.min(i+1,12)/12]);const flat=v=>[[1,v],[NM,v]];let tiers,real,fmt,trend=null,stackS=null;
+  if(sel==='geral'){tiers=[1,2,3,4].map(lin);real=out.map(o=>[o.m,o.sal]);fmt=v=>nf(v,2);stackS=out.map(o=>({m:o.m,C:o.C}));
+    const pts=real.filter(p=>p[0]<=12);if(pts.length>1){const n=pts.length,sx=pts.reduce((a,p)=>a+p[0],0),sy=pts.reduce((a,p)=>a+p[1],0),sxx=pts.reduce((a,p)=>a+p[0]*p[0],0),sxy=pts.reduce((a,p)=>a+p[0]*p[1],0),k=(n*sxy-sx*sy)/(n*sxx-sx*sx),c0=(sy-k*sx)/n;trend=[[1,c0+k],[12,c0+12*k]]}}
+  else if(sel==='c1'){tiers=b.c1.map(lin);real=out.filter(o=>o.r1!=null).map(o=>[o.m,o.r1*100]);fmt=v=>nf(v,1)+'%'}
+  else if(sel==='ck'){tiers=b.ck.map(flat);real=out.filter(o=>o.ckN!=null).map(o=>[o.m,o.ckN]);fmt=v=>nf(v,2)}
+  else if(sel==='c4'){tiers=b.dist.map(flat);real=out.filter(o=>o.d4!=null).map(o=>[o.m,o.d4]);fmt=v=>nf(v,1)+'%'}
+  else{const key=sel==='c2'?'r2':'r3';tiers=b.mult.map(m=>lin(m*100));real=out.filter(o=>o[key]!=null).map(o=>[o.m,o[key]*100]);fmt=v=>nf(v,1)+'%'}
+  return{tiers,real,fmt,trend,stackS,out}}
+function drawBon(svg){const w8=B().pesos.map(x=>x/100),sel=S.bcrit,ano=C().ano,{tiers,real,fmt,trend,stackS,out}=critData(sel),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const narrow=W<560,pl=46,pr=narrow?30:40,pt=14,pb=28,kc=sel==='geral'?null:KC[critIdx(sel)];
+  const all=[...tiers.flat().map(p=>p[1]),...real.map(p=>p[1]),...(trend||[]).map(p=>p[1])].filter(v=>isFinite(v));
+  let top,bot=0,step;if(sel==='geral'){top=Math.max(4.35,Math.max(...all)*1.06);step=1}else if(sel==='ck'){bot=Math.min(7,Math.floor(Math.min(...all,7)));top=10;step=bot>=7?.5:1}else{top=Math.max(...all,1)*1.06;step=top>120?20:top>60?10:5;top=Math.ceil(top/step)*step}
+  const X=m=>pl+(m-.5)/NM*(W-pl-pr),Y=v=>H-pb-((Math.max(v,bot)-bot)/(top-bot))*(H-pt-pb),y0=Y(bot);
+  const tick=v=>sel==='geral'?(v?'+'+v:'0'):sel==='ck'?nf(v,v%1?1:0):nf(v,0)+'%';
+  let s=`<defs><linearGradient id="gR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:${kc||'var(--k1)'};stop-opacity:.32"/><stop offset="1" style="stop-color:${kc||'var(--k1)'};stop-opacity:.02"/></linearGradient></defs>`;
+  const xf=X(12.5);s+=`<rect x="${xf}" y="${pt-6}" width="${X(NM+.5)-xf}" height="${y0-pt+6}" fill="color-mix(in srgb,var(--mfg) 10%,transparent)" rx="6"/><text class="ax" x="${(xf+X(NM+.5))/2}" y="${pt+6}" text-anchor="middle" style="font-weight:600">fechamento</text>`;
+  for(let v=bot;v<=top+1e-9;v+=step)s+=`<line class="gl2" x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${tick(v)}</text>`;
+  for(let m=1;m<=NM;m++)if(!narrow||m%2===1)s+=`<text class="ax" x="${X(m)}" y="${H-8}" text-anchor="middle"${m>12?' style="font-weight:600"':''}>${mLab(m,ano)}</text>`;
+  tiers.forEach((t,i)=>{const lp=t[t.length-1];const flatT=t.length===2;s+=`<path d="M${t.map(p=>X(p[0])+','+Y(p[1])).join('L')}" fill="none" stroke="${TC[i]}" stroke-width="1.5" stroke-dasharray="${flatT?'0':'4 4'}" opacity=".9"/><text x="${X(lp[0])+8}" y="${Y(lp[1])+4}" style="font:700 11px Inter;fill:${TC[i]}">+${i+1}</text>`});
+  if(sel==='geral'&&stackS.length){let base=stackS.map(()=>0);
+    [0,1,2,3,4].forEach(k=>{if(!(w8[k]>0))return;const top_=stackS.map((p,j)=>base[j]+p.C[k]);const up=stackS.map((p,j)=>X(p.m)+','+Y(top_[j])).join('L'),dn_=stackS.map((p,j)=>X(p.m)+','+Y(base[j])).reverse().join('L');
+      s+=`<path d="M${up}L${dn_}Z" fill="${KC[k]}" opacity=".78"/>`;base=top_});
+    s+=`<path d="M${real.map(p=>X(p[0])+','+Y(p[1])).join('L')}" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/>`+real.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2" fill="var(--card)" stroke="var(--fg)" stroke-width="2"/>`).join('')}
+  else if(real.length){const line=real.map(p=>X(p[0])+','+Y(p[1])).join('L');
+    if(sel!=='c4')s+=`<path d="M${X(real[0][0])},${y0}L${line}L${X(real[real.length-1][0])},${y0}Z" fill="url(#gR)"/>`;
+    s+=`<path d="M${line}" fill="none" stroke="${kc}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`+real.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.4" fill="var(--card)" stroke="${kc}" stroke-width="2.2"/>`).join('')}
+  if(trend)s+=`<path d="M${trend.map(p=>X(p[0])+','+Y(p[1])).join('L')}" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round" opacity=".8"/>`;
+  if(real.length){const lp=real[real.length-1],lx=X(lp[0]),ly=Y(lp[1]),txt=fmt(lp[1]),wd=txt.length*7+14,bx=Math.min(lx-wd/2,W-pr-wd),by=Math.max(pt,ly-30);
+    s+=`<rect x="${bx}" y="${by}" width="${wd}" height="20" rx="10" fill="${kc||'var(--fg)'}"/><text x="${bx+wd/2}" y="${by+14}" text-anchor="middle" style="font:700 11.5px Inter;fill:${kc?'#fff':'var(--bg)'}">${txt}</text>`}
+  else s+=`<text class="ax" x="${(pl+W-pr)/2}" y="${pt+34}" text-anchor="middle">Sem apuração ainda — as linhas mostram o caminho de cada faixa</text>`;
+  s+=`<line id="bx" x1="0" x2="0" y1="${pt}" y2="${y0}" stroke="var(--fg)" opacity="0"/>`;svg.innerHTML=s;
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),m=Math.round((e.clientX-r.left-pl)/(W-pl-pr)*NM+.5);if(m<1||m>NM){tipHide();return}
+    const at=t=>{const p=t.find(q=>q[0]===m);if(p)return p[1];if(t.length===2)return t[0][1]+(t[1][1]-t[0][1])*(m-t[0][0])/(t[1][0]-t[0][0]);return null};const rv=real.find(p=>p[0]===m),o=out.find(q=>q.m===m);
+    const bx=svg.querySelector('#bx');bx.setAttribute('x1',X(m));bx.setAttribute('x2',X(m));bx.setAttribute('opacity',.25);
+    tipShow(e,`<h4>${cap(mFull(m,ano))}${m>12?' · fechamento':''}</h4>${rv?`<div class="r rt"><span>${sel==='geral'?'Total':'Real'}</span><b>${fmt(rv[1])}</b></div>`:''}${tiers.map((t,i)=>`<div class="r"><span style="color:${TC[i]}">${sel==='ck'||sel==='c4'?'Faixa':'Ritmo'} +${i+1}</span><b>${fmt(at(t))}</b></div>`).join('')}${sel==='geral'&&o?`<div class="tsub">Composição do total</div>`+[0,1,2,3,4].filter(i=>w8[i]>0).map(i=>`<div class="r sm"><span><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:${KC[i]};margin-right:5px"></i>${CN[i]} <span class="mut">(+${nf(o.L[i]??0,2)} × ${nf(w8[i]*100,0)}%)</span></span><b>${nf(o.C[i],2)}</b></div>`).join(''):''}`)};
+  svg.onmouseleave=()=>{tipHide();svg.querySelector('#bx')?.setAttribute('opacity',0)}}
+/* ---- Como funciona ---- */
+function viewComo(){const c=C(),b=B(),R=rows(),tot=sum(R,r=>r.disp),T=c.tol;const peso=b.pesos;const rowsP=[0,1,2,3,4].filter(i=>peso[i]>0);
+  const tb=(head,rowsH)=>`<div class="tw"><table class="lt"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rowsH.map(r=>`<tr>${r.map((x,i)=>`<td${i?' class="num" style="text-align:left!important"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const bk=S.backTo||'bonificacao',bkL={painel:'Painel de metas',bonificacao:'Bonificação',configuracoes:'Configurações'}[bk]||'Bonificação';
+  let h=`<a class="btn back" href="#${bk}">${ic('chevron-left')}Voltar para ${bkL}</a><h1>Como funciona · ${c.ano}</h1><p class="desc">Regras do painel de metas e da bonificação por resultados de ${c.ano}, com os valores em vigor. Troque o ano para ver as regras de outro período.</p><div class="row">${anoSel()}</div>`;
+  h+=`<div class="box como"><div class="h2">1. Pontuação das metas</div><p>Cada meta vale os pontos da sua atividade. A pontuação depende de quantos dias depois do prazo ela foi concluída:</p>
+   ${tb(['Conclusão','Pontos'],[[`Até ${T[0]} dias após o prazo`,'Completa'],[`De ${T[0]+1} a ${T[1]} dias`,'Parcial'],[`De ${T[1]+1} a ${T[2]} dias`,'Zero'],[`De ${T[2]+1} a ${T[3]} dias`,'− parcial'],[`Mais de ${T[3]} dias`,'− completa']])}
+   <p class="mut">Uma meta pode ter pontuação validada manualmente (exceções aprovadas), marcada como “validada” na lista. Metas do ano podem ser concluídas até março de ${c.ano+1} (fechamento). ${c.ano} tem ${np(tot)} pontos disponíveis.</p></div>`;
+  if(!c.showBonus&&!S.canEdit)return h;
+  h+=`<div class="box como"><div class="h2">2. Bonificação: média ponderada</div><p>Cada critério vai de 0 a +4 salários. O total é a soma de cada nível multiplicado pelo peso, até 4 salários.</p>
+   ${tb(['Critério','Peso','Mínimo (+1)','Máximo (+4)'],rowsP.map(i=>{const th=[b.c1.map(p=>p+'% dos pontos'),b.ck.map(n=>'nota ≥ '+nf(n,n%1?2:0)),b.mult.map(m=>nf(m*100,1)+'% do alvo'),b.mult.map(m=>nf(m*100,1)+'% do alvo'),b.dist.map(d=>'distratos até '+nf(d,0)+'%')][i];
+     return[`<span style="display:inline-flex;align-items:center;gap:6px"><i class="kdot" style="--kc:${KC[i]}"></i>${CNF[i]}</span>`,peso[i]+'%',`${th[0]} <span class="mut">→ ${nf(peso[i]/100,2)} sal.</span>`,`${th[3]} <span class="mut">→ ${nf(4*peso[i]/100,2)} sal.</span>`]}).concat([['<b>Total</b>','<b>100%</b>',`<b>${nf(rowsP.reduce((s,i)=>s+peso[i],0)/100,2)} sal.</b> <span class="mut">com todos no +1</span>`,`<b>${nf(4*rowsP.reduce((s,i)=>s+peso[i],0)/100,2)} sal.</b> <span class="mut">com todos no +4</span>`]]))}
+   <p class="mut">Mínimo é a primeira faixa inteira (+1) de cada critério; o valor depois da seta é quanto ela soma ao total. Abaixo do +1, metas, vendas e faturado contam proporcionalmente (ex.: metade do caminho até o +1 = +0,5); checklist e distratos abaixo da 1ª faixa somam zero.</p></div>`;
+  h+=`<div class="box como"><div class="h2">3. Faixas de cada critério</div>${tb(['Critério','+1','+2','+3','+4','Entre faixas'],[
+    [CNF[0],...b.c1.map(p=>p+'% dos pontos'),'proporcional'],
+    ...(peso[1]>0?[[CNF[1],...b.ck.map(n=>'nota ≥ '+nf(n,n%1?2:0)),'faixa atingida']]:[]),
+    [CNF[2],...b.mult.map(m=>nf(m*100,1)+'% do alvo'),'proporcional'],[CNF[3],...b.mult.map(m=>nf(m*100,1)+'% do alvo'),'proporcional'],
+    [CNF[4],...b.dist.map(d=>'até '+nf(d,0)+'%'),'faixa atingida']])}
+   <p class="mut">Os critérios de metas, vendas e faturamento são acumulados no ano e comparados com a meta anual; nos gráficos aparecem contra o ritmo linear (1/12 da faixa por mês). Os valores em R$ de referência de vendas e faturamento são restritos aos editores.</p></div>`;
+  if(peso[1]>0)h+=`<div class="box como"><div class="h2">4. Nota de utilização do checklist (por setor)</div>
+   <p>Cada setor tem a sua nota de 0 a 10, calculada todo dia às 23:59. A nota que vale no mês é a <b>média dos últimos 30 dias</b> no fechamento do mês. Por isso o total de salários pode ser diferente para cada setor; a visão “Empresa” usa a média dos quatro setores.</p>
+   ${tb(['Setor','Agrupa'],[['Obras','Obras e Pós-obra'],['Projetos','Projetos e Personalização'],['Comercial','Comercial e Vendas'],['Demais setores','Administrativo, Compras, Financeiro e Qualidade']])}
+   <p style="margin-top:12px">A nota do setor é a média de cinco indicadores. Cada indicador mede o % das pendências fora do critério:</p>
+   ${tb(['Indicador','Fora do critério quando'],[['Vencidas','data planejada passou há mais de 7 dias'],['Sem planejamento','sem dia no Planejamento há mais de 7 dias'],['Chamados sem triagem','interno sem plano de ação ou externo pendente há mais de 7 dias'],['Replanejadas','mais de 3 trocas de data'],['Sem login','usuário interno ativo sem acesso há mais de 7 dias']])}
+   ${tb(['% fora do critério','Nota do indicador'],[['até 10%','10'],['até 20%','8'],['até 30%','6'],['até 40%','4'],['até 50%','2'],['acima de 50%','0']])}
+   <p class="mut">Faixas da bonificação: ${b.ck.map((n,i)=>`+${i+1} com nota ≥ ${nf(n,n%1?2:0)}`).join(', ')}; abaixo de ${nf(b.ck[0],0)}, zero. Fonte: dashboard de avaliação diária do checklist.</p></div>`;
+  return h}
+/* =================== CONFIGURAÇÕES =================== */
+const Q=new Map();
+function save(path,data,rowEl){if(!S.db){toast('Sem conexão com os dados.',1);return Promise.reject()}rowEl?.classList.add('saving');
+  const p=(Q.get(path)||Promise.resolve()).then(()=>S.db.doc(path).set(data)).then(()=>{rowEl?.classList.remove('saving','bad');setSync('on','Salvo agora')},e=>{rowEl?.classList.remove('saving');rowEl?.classList.add('bad');toast(e?.code==='invalid_argument'?'Sem permissão para salvar: só editores alteram os dados.':'Não foi possível salvar ('+(e?.code||'erro')+').',1);throw e});
+  Q.set(path,p.catch(()=>{}));return p}
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function viewCfg(){if(!S.got.user)return`<div class="box empty">Carregando…</div>`;if(!S.canEdit)return`<h1>Configurações das metas</h1><div class="box empty">${ic('lock')} Esta página é só para editores do painel.</div>`;
+  const t=S.ctab;return`<h1>Configurações das metas ${C().ano}</h1>
+  <p class="desc">Cadastro usado pelo painel. Só editores veem esta página; quem tem acesso de leitura vê apenas o painel e a bonificação em percentuais. Clique numa meta ou atividade para editar; nada é gravado até você clicar em Salvar.</p>
+  <div class="row tabs">${anoSel()}<button class="btn" data-act="novoAno" title="Começar o cadastro de um ano novo">${ic('circle-plus')}Ano ${Math.max(...anos())+1}</button>${[['metas','Metas'],['ativ','Atividades'],['bonus','Bonificação'],['regras','Regras']].map(([k,l])=>`<button class="stg${t===k?' on':''}" data-act="ctab" data-v="${k}">${l}</button>`).join('')}${syncHtml()}</div>
+  <div id="cfgBody">${t==='metas'?cfgMetas():t==='ativ'?cfgAtiv():t==='bonus'?cfgBonus():cfgRegras()}</div>`}
+function ativOpts(sel){const CA=[...S.cat.values()].filter(a=>catAno(a)||a.id===sel);return`<option value="">— escolha —</option>`+SETORES.map(s=>`<optgroup label="${s}">${CA.filter(a=>a.setor===s).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt')).map(a=>`<option value="${esc(a.id)}"${a.id===sel?' selected':''}>${esc(a.nome)} (${np(+a.completa||0)})</option>`).join('')}</optgroup>`).join('')+
+  (CA.some(a=>!SETORES.includes(a.setor))?`<optgroup label="Outros">${CA.filter(a=>!SETORES.includes(a.setor)).map(a=>`<option value="${esc(a.id)}"${a.id===sel?' selected':''}>${esc(a.nome)}</option>`).join('')}</optgroup>`:'')}
+/* ---- configurações: lista de leitura + painel lateral de edição ---- */
+const sitTxt=r=>r.done||r.hasEst?pill(r.st,r.hasEst):r.over?pill('venc'):r.soon?pill('prox'):pill('aberto');
+function cfgMetaRows(){const R=rows(),q=S.cq.trim().toLowerCase();
+  return R.filter(r=>(S.cemp==='all'||r.emp===S.cemp)&&(S.cset==='all'||r.setor===S.cset)&&(!q||[r.cod,r.emp,r.a?.nome,r.obs].join(' ').toLowerCase().includes(q)))}
+function cfgMetaList(){const R=rows(),L=cfgMetaRows();
+  const cnt=`${L.length} de ${R.length} metas · ${np(sum(R,r=>r.disp))} pontos disponíveis em ${C().ano}`;
+  if(!L.length)return`<p class="meta" id="cCount">${cnt}</p><div class="tw"><div class="empty">${R.length?'Nenhuma meta neste filtro.':`Nenhuma meta em ${C().ano}. Use “Nova meta”.`}</div></div>`;
+  let g='',h=`<p class="meta" id="cCount">${cnt}</p><div class="tw"><table class="lt cl"><thead><tr><th>Prazo</th><th>Empreendimento</th><th>Atividade</th><th>Conclusão</th><th class="num">Vale</th><th class="num">Pontos</th><th>Situação</th><th></th></tr></thead><tbody>`;
+  L.forEach(r=>{const gk=r.due==null?'sem':r.prazo.slice(0,7);if(gk!==g){g=gk;const X=L.filter(x=>(x.due==null?'sem':x.prazo.slice(0,7))===gk);h+=`<tr class="gh"><td colspan="8">${gk==='sem'?'Sem prazo':cap(MES[+gk.slice(5,7)-1])+' de '+gk.slice(0,4)} <span>· ${X.length} ${X.length===1?'meta':'metas'}</span></td></tr>`}
+    const vo=ovr(r.vale),po=ovr(r.pts);
+    h+=`<tr class="crow" data-act="editMeta" data-id="${esc(r.id)}" tabindex="0" title="Clique para editar">
+     <td class="nw"><b>${fd(r.prazo)}</b></td><td><span class="tag">${esc(r.cod||'—')}</span> ${esc(r.emp||'')}</td>
+     <td><div class="an">${r.a?mk(r.setor,SC[r.setor]):''}${esc(r.a?.nome||'Atividade não definida')}</div>${r.obs?`<div class="as">${esc(r.obs)}</div>`:''}</td>
+     <td class="nw">${r.done?fd(r.fim):r.hasEst?`<span class="mut">prev. ${fd(r.est)}</span>`:'<span class="mut">—</span>'}</td>
+     <td class="num">${np(r.disp)}${vo!=null?'<div class="as">manual</div>':''}</td>
+     <td class="num">${r.done?`<span class="${r.ganho>0?'pos':r.ganho<0?'neg':'mut'}">${sg(r.ganho)}</span>`:'<span class="mut">—</span>'}${po!=null?'<div class="as">manual</div>':''}</td>
+     <td>${sitTxt(r)}</td><td class="ac"><span class="ib">${ic('pencil')}</span></td></tr>`});
+  return h+`</tbody></table></div>`}
+function cfgMetas(){const R=rows(),emps=[...new Set(R.map(r=>r.emp).filter(Boolean))].sort();
+  return`<div class="row"><button class="btn pri" data-act="newMeta">${ic('circle-plus')}Nova meta</button>
+   <select class="sel" id="cEmp" aria-label="Filtrar empreendimento"><option value="all">Todos os empreendimentos</option>${emps.map(e=>`<option${S.cemp===e?' selected':''}>${esc(e)}</option>`).join('')}</select>
+   <div class="pseg bsel" role="group" aria-label="Setor">${['all',...SETORES].map(x=>`<button data-act="cset" data-v="${x}" class="${S.cset===x?'on':''}">${x==='all'?'Todos':mk(x,SC[x])+x}</button>`).join('')}</div>
+   <input class="q ml" id="cq" type="search" placeholder="Buscar meta…" value="${esc(S.cq)}" aria-label="Buscar metas"></div>
+  <div id="cList">${cfgMetaList()}</div>
+  <p class="foot">Clique numa meta para editar. “Concluída em” gera a pontuação pela regra de prazo; “Vale” e “Pontos” manuais substituem o cálculo (validações, checklist com nota parcial).</p>`}
+function cfgAtivList(){const A=[...S.cat.values()].filter(catAno).sort((a,b)=>SETORES.indexOf(a.setor)-SETORES.indexOf(b.setor)||String(a.nome).localeCompare(String(b.nome),'pt'));
+  if(!A.length)return`<div class="tw"><div class="empty">Nenhuma atividade em ${C().ano}.</div></div>`;
+  let g='',h=`<div class="tw"><table class="lt cl"><thead><tr><th>Atividade</th><th>Tipo</th><th class="num">Completa</th><th class="num">Parcial</th><th>Checklists ou etapas atreladas</th><th class="num">Metas</th><th></th></tr></thead><tbody>`;
+  A.forEach(a=>{if(a.setor!==g){g=a.setor;h+=`<tr class="gh"><td colspan="7">${mk(g,SC[g])}${esc(g)} <span>· ${A.filter(x=>x.setor===g).length} atividades</span></td></tr>`}
+    const used=[...S.metas.values()].filter(m=>m.ativ===a.id).length;
+    h+=`<tr class="crow" data-act="editAtiv" data-id="${esc(a.id)}" tabindex="0" title="Clique para editar"><td><div class="an">${esc(a.nome)}</div></td><td class="nw">${esc(a.tipo||'')}</td><td class="num"><b>${np(+a.completa||0)}</b></td><td class="num">${np(+a.parcial||0)}</td>
+     <td><div class="as">${esc(a.vinculo&&a.vinculo!=='Nenhum'?a.vinculo:'—')}</div></td><td class="num mut">${used}</td><td class="ac"><span class="ib">${ic('pencil')}</span></td></tr>`});
+  return h+`</tbody></table></div>`}
+function cfgAtiv(){const n=[...S.cat.values()].filter(catAno).length;return`<div class="row"><button class="btn pri" data-act="newAtiv">${ic('circle-plus')}Nova atividade</button><span class="meta ml">${n} atividades em ${C().ano}</span></div>
+  <div id="cList">${cfgAtivList()}</div><p class="foot">Clique numa atividade para editar. Mudar a pontuação recalcula todas as metas que a usam.</p>`}
+function refreshList(){const el=$('cList');if(!el)return;const y=scrollY;el.innerHTML=S.ctab==='metas'?cfgMetaList():cfgAtivList();scrollTo(0,y)}
+/* painel lateral */
+let DR=null;
+const fv=k=>{const el=document.querySelector(`#drw [data-d="${k}"]`);return el?el.value.trim():''};
+function drOpen(html,dr){DR=dr;$('drawer').innerHTML=`<div class="dov" data-act="drClose"></div><aside class="drw" id="drw" role="dialog" aria-modal="true">${html}</aside>`;document.body.classList.add('drOpen');setTimeout(()=>document.querySelector('#drw [data-d]')?.focus(),30);drPrev()}
+function drClose(){DR=null;$('drawer').innerHTML='';document.body.classList.remove('drOpen')}
+function openMeta(id){const m=id?S.metas.get(id):null;if(id&&!m)return;const v=k=>esc(m?.[k]??'');const emps=[...new Set(rows().map(r=>r.emp).filter(Boolean))].sort();
+  drOpen(`<header><div><h2>${m?'Editar meta':'Nova meta'}</h2><p class="meta">${C().ano}${m?.cod?' · '+esc(m.cod)+' '+esc(m.emp||''):''}</p></div><button class="ib" data-act="drClose" aria-label="Fechar">${ic('x')}</button></header>
+  <div class="drb"><fieldset><legend>Identificação</legend>
+    <label class="w">Atividade<select data-d="ativ">${ativOpts(m?.ativ||'')}</select></label>
+    <div class="g2"><label>Código<input data-d="cod" value="${v('cod')}" placeholder="P16"></label><label>Empreendimento<input data-d="emp" list="dlEmp2" value="${v('emp')}" placeholder="Trivium"></label></div>
+    <datalist id="dlEmp2">${emps.map(e=>`<option value="${esc(e)}">`).join('')}</datalist></fieldset>
+   <fieldset><legend>Datas</legend><div class="g3"><label>Prazo<input type="date" data-d="prazo" value="${v('prazo')}"></label><label>Concluída em<input type="date" data-d="fim" value="${v('fim')}"></label><label>Previsão<input type="date" data-d="est" value="${v('est')}"></label></div></fieldset>
+   <fieldset><legend>Pontuação</legend><div class="drauto" id="drAuto"></div>
+    <div class="g2"><label>Vale (manual) <small>em branco = pontos da atividade</small><input data-d="vale" inputmode="decimal" placeholder="auto" value="${v('vale')}"></label>
+    <label>Pontos (manual) <small>em branco = regra de prazo</small><input data-d="pts" inputmode="decimal" placeholder="auto" value="${v('pts')}"></label></div></fieldset>
+   <fieldset><legend>Observações</legend><textarea data-d="obs" rows="3" placeholder="Justificativa de validação, contexto…">${v('obs')}</textarea></fieldset></div>
+  <footer>${m?`<button class="btn warn" data-act="drDel">${ic('trash')}Excluir</button>`:''}<span class="ml"></span><button class="btn" data-act="drClose">Cancelar</button><button class="btn pri" data-act="drSave">${ic('check')}Salvar</button></footer>`,{kind:'m',id})}
+function openAtiv(id){const a=id?S.cat.get(id):null;if(id&&!a)return;const v=k=>esc(a?.[k]??'');const used=id?[...S.metas.values()].filter(m=>m.ativ===id).length:0;
+  drOpen(`<header><div><h2>${a?'Editar atividade':'Nova atividade'}</h2><p class="meta">${C().ano}${used?` · usada em ${used} ${used===1?'meta':'metas'}`:''}</p></div><button class="ib" data-act="drClose" aria-label="Fechar">${ic('x')}</button></header>
+  <div class="drb"><fieldset><legend>Atividade</legend><label class="w">Descrição<input data-d="nome" value="${v('nome')}"></label>
+    <div class="g2"><label>Setor<select data-d="setor">${SETORES.map(x=>`<option${(a?.setor||'Projetos')===x?' selected':''}>${x}</option>`).join('')}</select></label><label>Tipo<select data-d="tipo">${['Permanente','Intermediário'].map(x=>`<option${(a?.tipo||'Permanente')===x?' selected':''}>${x}</option>`).join('')}</select></label></div></fieldset>
+   <fieldset><legend>Pontuação</legend><div class="g2"><label>Completa <small>até ${C().tol[0]} dias após o prazo</small><input data-d="completa" inputmode="decimal" value="${a?np(+a.completa||0):'2'}"></label><label>Parcial <small>até ${C().tol[1]} dias</small><input data-d="parcial" inputmode="decimal" value="${a?np(+a.parcial||0):'1'}"></label></div></fieldset>
+   <fieldset><legend>Checklists ou etapas atreladas</legend><textarea data-d="vinculo" rows="2">${v('vinculo')}</textarea></fieldset></div>
+  <footer>${a?`<button class="btn warn" data-act="drDel" ${used?`disabled title="Usada em ${used} metas — troque a atividade delas antes de excluir"`:''}>${ic('trash')}Excluir</button>`:''}<span class="ml"></span><button class="btn" data-act="drClose">Cancelar</button><button class="btn pri" data-act="drSave">${ic('check')}Salvar</button></footer>`,{kind:'a',id})}
+function drPrev(){const box=$('drAuto');if(!box||DR?.kind!=='m')return;const a=S.cat.get(fv('ativ'));const tmp={ativ:fv('ativ'),prazo:fv('prazo')};
+  if(!a){box.innerHTML='<span class="mut">Escolha a atividade para ver a pontuação.</span>';return}
+  const vo=ovr(fv('vale').replace(',','.')),po=ovr(fv('pts').replace(',','.'));let t=`Vale <b>${np(vo??(+a.completa||0))}</b> ponto(s)${vo!=null?' (manual)':` — completa ${np(+a.completa||0)}, parcial ${np(+a.parcial||0)}`}.`;
+  if(dn(fv('fim'))!=null&&dn(tmp.prazo)!=null){const dl=dn(fv('fim'))-dn(tmp.prazo),auto=ptsAt(tmp,fv('fim'));t+=` Concluída ${dl<=0?'no prazo':dl+' dias após o prazo'} → ${pill(cls(dl))} regra: <b>${sg(auto)}</b>${po!=null?` · manual: <b>${sg(po)}</b>`:''}.`}
+  else if(dn(fv('est'))!=null&&dn(tmp.prazo)!=null){const dl=dn(fv('est'))-dn(tmp.prazo);t+=` Previsão ${dl<=0?'dentro do prazo':dl+' dias após o prazo'} → ${pill(cls(dl),1)} (${sg(ptsAt(tmp,fv('est')))}).`}
+  else t+=' Sem data de conclusão: a meta fica em aberto.';box.innerHTML=t}
+async function drSave(){if(!DR)return;const now=new Date().toISOString();
+  if(DR.kind==='m'){const cur=DR.id?S.metas.get(DR.id)||{}:{};const d={ano:+cur.ano||C().ano,cod:fv('cod'),emp:fv('emp'),ativ:fv('ativ'),prazo:fv('prazo'),fim:fv('fim'),est:fv('est'),obs:fv('obs'),vale:fv('vale').replace(',','.'),pts:fv('pts').replace(',','.'),updatedAt:now};
+    if(!d.ativ||dn(d.prazo)==null){toast('Informe a atividade e o prazo.',1);return}
+    if((d.vale&&ovr(d.vale)==null)||(d.pts&&ovr(d.pts)==null)){toast('Vale e Pontos manuais precisam ser números (ou ficar em branco).',1);return}
+    if(dn(d.fim)!=null&&Math.abs(dn(d.fim)-dn(d.prazo))>730)toast('Atenção: a conclusão está a mais de 2 anos do prazo.',1);
+    try{await save('metas/'+(DR.id||newId('m')),d);drClose();toast('Meta salva.')}catch(e){}}
+  else{const cur=DR.id?S.cat.get(DR.id)||{}:{};const {id:_x,...base}=cur;const d={...base,ano:+cur.ano||C().ano,nome:fv('nome'),setor:fv('setor'),tipo:fv('tipo'),completa:pBR(fv('completa'))??0,parcial:pBR(fv('parcial'))??0,vinculo:fv('vinculo'),updatedAt:now};
+    if(!d.nome){toast('Informe a descrição.',1);return}
+    try{await save('atividades/'+(DR.id||newId('a')),d);drClose();toast('Atividade salva.')}catch(e){}}}
+let delArmT=0;
+async function drDel(btn){if(!DR?.id)return;if(!btn.dataset.armed){btn.dataset.armed='1';btn.innerHTML=`${ic('trash')}Confirmar exclusão`;clearTimeout(delArmT);delArmT=setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.innerHTML=`${ic('trash')}Excluir`}},4000);return}
+  try{await S.db.doc((DR.kind==='m'?'metas/':'atividades/')+DR.id).delete();drClose();toast('Excluída.')}catch(e){toast('Não foi possível excluir ('+(e?.code||'erro')+').',1)}}
+const pBR=(v,money)=>{v=String(v??'').trim().replace(/[R$\s%]/g,'');if(!v)return null;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if((v.match(/\./g)||[]).length>1||(money&&/^\d{1,3}\.\d{3}$/.test(v)))v=v.replace(/\./g,'');const n=Number(v);return isFinite(n)?n:null};
+let bForm=null,bDirty=false;
+function privNow(){const p=S.privAll[C().ano]||{},b=B();return{base2:p.base2??null,base3:p.base3??null,mult:Array.isArray(p.mult)&&p.mult.length===4?p.mult:DEFP.mult,dist:Array.isArray(p.dist)&&p.dist.length===4?p.dist:DEFP.dist,ref:+p.ref||0,
+  meses:Array.from({length:15},(_,i)=>({saldo:p.meses?.[i]?.saldo??null,fat:p.meses?.[i]?.fat??null,dist:p.meses?.[i]?.dist??null,p1:p.meses?.[i]?.p1??b.meses?.[i]?.p1??null,
+    ck:Object.fromEntries(CKS.map(s=>[s,b.meses?.[i]?.ck?.[s]??null]))}))}}
+function cfgBonus(){const b=B();if(!bDirty)bForm={...privNow(),pesos:b.pesos.slice(),c1:b.c1.slice(),ck:b.ck.slice()};const f=bForm,money=v=>v==null?'':nf(v,2),c=C(),useCk=f.pesos[1]>0;
+  const inp=(k,v,lab,sm,cl)=>`<label>${lab}${sm?` <small>${sm}</small>`:''}<input data-b="${k}" inputmode="decimal" value="${esc(v)}" class="${cl||''}"></label>`;
+  const mcell=(i)=>`<td style="white-space:nowrap">${cap(mFull(i+1,c.ano))}${i>=12?' <span class="tag">fechamento</span>':''}</td>`;
+  return`<div class="note">${ic('lock')}<span>Os valores em R$ ficam numa área do banco que só editores conseguem ler. Ao publicar, o painel recebe o percentual do alvo, o índice de distratos, as notas do checklist e o nível de cada critério — nunca os valores em R$.</span></div>
+  <div class="box lock" style="margin-bottom:12px"><div class="h2">${ic('lock')}Valores de referência <span class="dirty" id="bDirty">${bDirty?'alterações não publicadas':''}</span></div>
+   <div class="fg">${inp('base2',money(f.base2),'Saldo de vendas para +1 salário','R$')}${inp('base3',money(f.base3),'Faturamento para +1 salário','R$')}
+   ${[1,2,3].map(i=>inp('mult'+i,nf(f.mult[i],3),`Multiplicador +${i+1} salários`,'vendas e faturado')).join('')}</div>
+   <div class="fg">${[0,1,2,3].map(i=>inp('dist'+i,nf(f.dist[i],1),`Distratos até … para +${i+1} ${i?'salários':'salário'}`,'% · acima do 1º, zero')).join('')}</div></div>
+  <div class="box" style="margin-bottom:12px"><div class="h2">Pesos e faixas públicas</div><p class="hp">Aparecem no painel e na página Como funciona. Peso 0 no checklist desliga o critério (anos anteriores a 2027).</p>
+   <div class="fg">${CN.map((n,i)=>inp('peso'+i,np(f.pesos[i]),`Peso · ${n}`,'%')).join('')}</div>
+   <div class="fg">${[0,1,2,3].map(i=>inp('c1'+i,np(f.c1[i]),`Metas: +${i+1} ${i?'salários':'salário'} com`,'% dos pontos')).join('')}</div>
+   <div class="fg">${[0,1,2,3].map(i=>inp('ck'+i,nf(f.ck[i],2),`Checklist: +${i+1} ${i?'salários':'salário'} com nota`,'a partir de')).join('')}</div></div>
+  ${useCk?`<div class="box" style="margin-bottom:12px"><div class="h2">Nota de utilização do checklist por setor</div><p class="hp">Média dos últimos 30 dias no fechamento de cada mês, do dashboard de avaliação diária do checklist. Mês em branco repete o último mês lançado.</p>
+   <div class="ctw"><table class="ct"><thead><tr><th>Mês</th>${CKS.map(s=>`<th>${CKL[s]}</th>`).join('')}<th class="num">Média</th><th class="num">Nível empresa</th></tr></thead>
+   <tbody>${f.meses.map((x,i)=>`<tr data-k="${i}"${i>=12?' class="fech"':''}>${mcell(i)}${CKS.map(s=>`<td><input class="w-n" data-b="ck_${s}_${i}" inputmode="decimal" placeholder="—" value="${x.ck?.[s]==null?'':nf(x.ck[s],2)}"></td>`).join('')}<td class="num" data-kv="m"></td><td class="num" data-kv="l"></td></tr>`).join('')}</tbody></table></div></div>`:''}
+  <div class="box"><div class="row" style="margin:0"><div class="h2">Apuração mensal (acumulado no ano)</div>
+   <label class="meta ml">Apurado até <select class="sel" data-b="ref" style="height:32px"><option value="0">automático</option>${Array.from({length:15},(_,i)=>`<option value="${i+1}"${+f.ref===i+1?' selected':''}>${mFull(i+1,c.ano)}</option>`).join('')}</select></label></div>
+   <div class="ctw" style="margin-top:8px"><table class="ct"><thead><tr><th>Mês</th><th title="Opcional: pontos acumulados lançados à mão; em branco = calculado pelas metas">Metas (pts acum.)</th><th>Saldo de vendas (R$)</th><th>Faturado (R$)</th><th>Distratos (%)</th>${[0,1,2,3,4].filter(i=>f.pesos[i]>0).map(i=>`<th class="num">${CN[i]}</th>`).join('')}<th class="num" title="${useCk?'Total da empresa (checklist pela média dos setores)':''}">Salários</th></tr></thead>
+   <tbody>${f.meses.map((x,i)=>`<tr data-m="${i}"${i>=12?' class="fech"':''}>${mcell(i)}<td><input class="w-n" data-b="p1${i}" inputmode="decimal" placeholder="auto" value="${x.p1==null?'':np(x.p1)}"></td><td><input data-b="saldo${i}" inputmode="decimal" value="${money(x.saldo)}"></td><td><input data-b="fat${i}" inputmode="decimal" value="${money(x.fat)}"></td><td><input class="w-n" data-b="dm${i}" inputmode="decimal" value="${x.dist==null?'':nf(x.dist,2)}"></td>${[0,1,2,3,4].filter(k=>f.pesos[k]>0).map(k=>`<td class="num" data-pv="${k}"></td>`).join('')}<td class="num" data-pv="s"></td></tr>`).join('')}</tbody></table></div>
+   <div class="acts"><button class="btn" data-act="bReset">Descartar alterações</button><button class="btn pri" data-act="bSave">${ic('check')}Salvar e publicar</button></div></div>
+  <p class="foot">Mesmas regras da aba “Bonificação por Resultados”: vendas e faturado sobem de nível em ${f.mult.map(m=>nf(m,3)).join(' / ')} vezes o valor de referência, distratos e checklist por faixas. A coluna Metas usa os pontos lançados à mão ou, se em branco, as metas concluídas até o fim de cada mês. Regras completas em <a href="#como">Como funciona</a>.</p>`}
+function readBForm(){const g=k=>document.querySelector(`[data-b="${k}"]`)?.value;const f=bForm;f.base2=pBR(g('base2'),1);f.base3=pBR(g('base3'),1);
+  f.mult=[1,...[1,2,3].map(i=>pBR(g('mult'+i))??DEFP.mult[i])];f.dist=[0,1,2,3].map(i=>pBR(g('dist'+i))??DEFP.dist[i]);f.pesos=[0,1,2,3,4].map(i=>pBR(g('peso'+i))??0);f.c1=[0,1,2,3].map(i=>pBR(g('c1'+i))??B().c1[i]);f.ck=[0,1,2,3].map(i=>pBR(g('ck'+i))??DEFCK[i]);
+  f.ref=+g('ref')||0;f.meses=f.meses.map((old,i)=>({saldo:pBR(g('saldo'+i),1),fat:pBR(g('fat'+i),1),dist:pBR(g('dm'+i)),p1:pBR(g('p1'+i)),
+    ck:Object.fromEntries(CKS.map(s=>{const v=g(`ck_${s}_${i}`);return[s,v===undefined?(old.ck?.[s]??null):pBR(v)]}))}))}
+function derived(f){return f.meses.map(x=>{const r2=f.base2&&x.saldo!=null?x.saldo/f.base2:null,r3=f.base3&&x.fat!=null?x.fat/f.base3:null;const ck=Object.fromEntries(CKS.map(s=>[s,x.ck?.[s]??null]));
+  return{r2,l2:piece(r2,f.mult),r3,l3:piece(r3,f.mult),l4:distLvl(x.dist,f.dist),d4:x.dist??null,p1:x.p1??null,...(CKS.some(s=>ck[s]!=null)?{ck}:{})}})}
+function bPreview(){if(!bForm)return;const f=bForm;if((f.pesos[1]>0)!==!!document.querySelector('tr[data-k]')){render();return}const D=derived(f),R=rows(),c=C(),w=f.pesos.map(x=>x/100),T1=f.c1.map(x=>x/100),tot=sum(R,x=>x.disp);
+  let lastD=null;const fx=v=>v==null?'—':'+'+nf(v,2);
+  document.querySelectorAll('tr[data-k]').forEach(tr=>{const x=D[+tr.dataset.k],o=ckOf(x,f.ck,'emp');tr.querySelector('[data-kv="m"]').textContent=o.n==null?'—':nf(o.n,2);tr.querySelector('[data-kv="l"]').textContent=fx(o.l)});
+  document.querySelectorAll('tr[data-m]').forEach(tr=>{const i=+tr.dataset.m;let d=D[i];if(hasD(d))lastD=d;else if(lastD&&(i>=12||D.slice(i+1).some(hasD)))d={...lastD,p1:d.p1};
+    const any=hasD(d),l1=piece(d.p1!=null&&tot?d.p1/tot:c1Ratio(R,i+1,c.ano),T1),ck=w[1]>0?ckOf(d,f.ck,'emp').l:null;const L=[l1,ck,d.l2,d.l3,d.l4];
+    tr.querySelectorAll('[data-pv]').forEach(td=>{const k=td.dataset.pv;td.textContent=k==='s'?(any?nf(L.reduce((s,l,j)=>s+(l==null?0:l*w[j]),0),2):'—'):(+k===0&&!any?'—':fx(L[+k]))})})}
+async function bSave(){readBForm();const f=bForm,errs=[];if(Math.abs(f.pesos.reduce((a,b)=>a+b,0)-100)>.01)errs.push('os pesos precisam somar 100%');
+  if(!(f.c1[0]<f.c1[1]&&f.c1[1]<f.c1[2]&&f.c1[2]<f.c1[3]))errs.push('as faixas de metas precisam ser crescentes');
+  if(!(f.ck[0]<f.ck[1]&&f.ck[1]<f.ck[2]&&f.ck[2]<f.ck[3]&&f.ck[3]<=10))errs.push('as notas do checklist precisam ser crescentes e até 10');
+  if(f.meses.some(x=>CKS.some(s=>x.ck[s]!=null&&(x.ck[s]<0||x.ck[s]>10))))errs.push('as notas do checklist vão de 0 a 10');
+  if(!(f.mult[1]>1&&f.mult[1]<f.mult[2]&&f.mult[2]<f.mult[3]))errs.push('os multiplicadores precisam ser crescentes e maiores que 1');
+  if(!(f.dist[0]>f.dist[1]&&f.dist[1]>f.dist[2]&&f.dist[2]>f.dist[3]))errs.push('as faixas de distrato precisam ser decrescentes');
+  if(errs.length){toast('Não publicado: '+errs.join('; ')+'.',1);return}
+  const now=new Date().toISOString();try{await save('priv/bonus-'+C().ano,{base2:f.base2,base3:f.base3,mult:f.mult,dist:f.dist,ref:f.ref,meses:f.meses.map(({ck,...r})=>r),updatedAt:now});
+    await save('cfg/bonus-'+C().ano,{pesos:f.pesos,c1:f.c1,ck:f.ck,mult:f.mult,dist:f.dist,ref:f.ref,meses:derived(f),updatedAt:now});bDirty=false;toast('Bonificação publicada.');render()}catch(e){}}
+function cfgRegras(){const c=C();return`<div class="box"><div class="h2">Regras gerais</div><p class="hp">Valem para todos os anos. As tolerâncias são os dias depois do prazo, como nas fórmulas da planilha.</p>
+  <div class="fg"><label>Ano aberto por padrão<input data-r="ano" inputmode="numeric" value="${c.ano}"></label>
+  ${['Pontuação completa até','Pontuação parcial até','Zero até','Penalidade parcial até'].map((l,i)=>`<label>${l} <small>dias após o prazo</small><input data-r="tol${i}" inputmode="numeric" value="${c.tol[i]}"></label>`).join('')}</div>
+  <p class="hp">Depois de ${c.tol[3]} dias a meta desconta a pontuação completa.</p>
+  <label class="sw"><input type="checkbox" data-r="showBonus"${c.showBonus?' checked':''}>Mostrar a bonificação para todos</label>
+  <div class="acts"><button class="btn pri" data-act="rSave">${ic('check')}Salvar regras</button></div></div>
+  <div class="box" style="margin-top:12px"><div class="h2">Página no GitHub</div><p class="hp">A página pública do GitHub mostra uma cópia destes dados (metas, atividades, regras e níveis da bonificação — nunca os valores em R$). Para atualizar: baixe o <b>data.json</b> e envie em <a href="https://github.com/projetoszr3/zr3-dashboard-metas/upload/main" target="_blank" rel="noopener">projetoszr3/zr3-dashboard-metas → Upload files</a>, substituindo o arquivo atual. A página atualiza em 1 a 2 minutos.</p>
+  <div class="acts" style="justify-content:flex-start"><button class="btn pri" data-act="ghDown">${ic('check')}Baixar data.json</button><button class="btn" data-act="ghCopy">${ic('copy')}Copiar conteúdo</button></div></div>`}
+function ghJson(){const strip=m=>{const o={};m.forEach((v,k)=>{const{id,...r}=v;o[k]=r});return o};const cfg={};if(S.cfg)cfg.geral=S.cfg;Object.entries(S.bonAll).forEach(([y,v])=>cfg['bonus-'+y]=v);
+  return JSON.stringify({exportedAt:new Date().toISOString(),metas:strip(S.metas),atividades:strip(S.cat),cfg},null,1)}
+async function ghDown(){const dl=await window.claude?.use?.('downloads').catch(()=>null);if(dl){try{await dl.save({filename:'data.json',data:ghJson()});toast('data.json salvo. Envie para o repositório no GitHub.')}catch(e){toast('Download cancelado ou bloqueado; use “Copiar conteúdo”.',1)}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ghJson()],{type:'application/json'}));a.download='data.json';document.body.appendChild(a);a.click();a.remove();toast('data.json gerado. Envie para o repositório no GitHub.')}catch(e){toast('Não foi possível baixar aqui; use “Copiar conteúdo”.',1)}}
+async function ghCopy(){try{await navigator.clipboard.writeText(ghJson());toast('Conteúdo copiado. No GitHub, edite o data.json e cole por cima.')}catch(e){toast('Não foi possível copiar.',1)}}
+async function rSave(){const g=k=>document.querySelector(`[data-r="${k}"]`);const tol=[0,1,2,3].map(i=>parseInt(g('tol'+i).value,10)),ano=parseInt(g('ano').value,10);
+  if(!(ano>2000&&ano<2100)||tol.some(x=>!isFinite(x))||!(tol[0]<tol[1]&&tol[1]<tol[2]&&tol[2]<tol[3])){toast('Confira o ano e as tolerâncias (crescentes).',1);return}
+  try{await save('cfg/geral',{ano:anoPad()===ano?ano:ano,tol,showBonus:g('showBonus').checked,updatedAt:new Date().toISOString()});toast('Regras salvas.')}catch(e){}}
+function patchCfg(){refreshList()}
+
+/* =================== render / rotas =================== */
+function render(){const v=S.view;S.rAno=C().ano;renderNav();tipHide();const pg=$('page');
+  pg.innerHTML=v==='bonificacao'?viewBonus():v==='como'?viewComo():v==='configuracoes'?viewCfg():viewPainel();
+  document.title=(v==='bonificacao'?'Bonificação':v==='como'?'Como funciona · metas':v==='configuracoes'?'Configurações das metas':'Metas gerais')+' '+C().ano+' · ZR3';
+  const f1=$('figCum')?.querySelector('svg');if(f1)hookDraw(f1,()=>drawCum(f1));const f2=$('figBon')?.querySelector('svg');if(f2)hookDraw(f2,()=>drawBon(f2));
+  if(v==='configuracoes'&&S.ctab==='bonus')bPreview()}
+function route(){const h=location.hash.slice(1),prev=S.view;S.view=['painel','bonificacao','como','configuracoes'].includes(h)?h:'painel';if(S.view==='configuracoes'&&S.got.user&&!S.canEdit){S.view='painel';history.replaceState(null,'','#painel')}if(S.view==='como'&&prev&&prev!=='como')S.backTo=prev;$('app').classList.remove('open');render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+function refresh(){if(S.view==='configuracoes'&&(!$('cfgBody')||S.rAno!==C().ano)){render();return}if(S.view==='configuracoes'){if(S.ctab==='metas'||S.ctab==='ativ')patchCfg();else if(S.ctab==='bonus'){if(!bDirty&&!document.activeElement?.dataset?.b)render();else bPreview()}}
+  else{const a=document.activeElement;const qf=a&&a.id==='q';const pos=qf?a.selectionStart:0;render();if(qf){const n=$('q');n.focus();n.setSelectionRange(pos,pos)}}}
+
+/* ---------- eventos ---------- */
+let qT;
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;clearTimeout(qT);qT=setTimeout(()=>{const p=t.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(p,p)},180)}
+  else if(t.id==='cq'){S.cq=t.value;clearTimeout(qT);qT=setTimeout(refreshList,150)}
+  else if(t.closest&&t.closest('#drw'))drPrev()
+  else if(t.dataset.b){bDirty=true;const d=$('bDirty');if(d)d.textContent='alterações não publicadas';readBForm();bPreview()}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='fAno'){drClose();S.ano=+t.value;S.emp='all';S.cemp='all';S.hl=null;bDirty=false;render()}
+  else if(t.id==='fEmp'){S.emp=t.value;render()}else if(t.id==='cEmp'){S.cemp=t.value;refreshList()}
+  else if(t.dataset.b==='ref'){bDirty=true;readBForm();bPreview()}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset?.b&&/^(base|saldo|fat)/.test(t.dataset.b)){const v=pBR(t.value,1);if(v!=null)t.value=nf(v,2)}});
+const delArm=new Map();
+document.addEventListener('click',async e=>{const sq=e.target.closest('[data-sq]');if(sq){S.hl=S.hl===sq.dataset.sq?null:sq.dataset.sq;S.st='all';S.q='';render();if(S.hl){const tr=document.querySelector(`tr[data-row="${CSS.escape(S.hl)}"]`);tr?.scrollIntoView({block:'center',behavior:'smooth'})}return}
+  const t=e.target.closest('[data-act],[data-close]');if(!t)return;const d=t.dataset;
+  if(d.close!==undefined){if(e.target===t)$('modal').innerHTML='';return}
+  if(d.act==='sidebar'){const app=$('app');if(innerWidth<=900)app.classList.toggle('open');else{app.classList.toggle('mini');ls_('zr3-metas-mini',app.classList.contains('mini')?'1':'0')}}
+  else if(d.act==='scrim')$('app').classList.remove('open');
+  else if(d.act==='grp'){open_[d.g]=!open_[d.g];renderNav()}
+  else if(d.act==='theme'){themeSel=curDark()?'light':'dark';ls_('zr3-metas-tema',themeSel);applyTheme()}
+  else if(d.act==='search'){if(S.view!=='painel')location.hash='painel';setTimeout(()=>$('q')?.focus(),30)}
+  else if(d.act==='setor'){S.setor=d.v;S.hl=null;ls_('zr3-metas-setor',d.v);render()}
+  else if(d.act==='st'){S.st=d.v;S.hl=null;render()}
+  else if(d.act==='novoAno'){S.ano=Math.max(...anos())+1;S.cemp='all';bDirty=false;render();toast('Ano '+S.ano+' selecionado: as metas e atividades criadas agora entram nele.')}
+  else if(d.act==='bcrit'){S.bcrit=d.v;render()}
+  else if(d.act==='bset'){S.bset=d.v;try{localStorage.setItem('zr3-metas-bset',d.v)}catch(e){}render()}
+  else if(d.act==='cor'){S.cor=d.v;ls_('zr3-metas-cor',d.v);render()}
+  else if(d.act==='copy')copyTable();
+  else if(d.act==='ctab'){if(S.ctab==='bonus'&&bDirty&&d.v!=='bonus'){readBForm()}S.ctab=d.v;render()}
+  else if(d.act==='newMeta')openMeta(null);
+  else if(d.act==='newAtiv')openAtiv(null);
+  else if(d.act==='editMeta')openMeta(d.id);
+  else if(d.act==='editAtiv')openAtiv(d.id);
+  else if(d.act==='cset'){S.cset=d.v;$('cfgBody').innerHTML=cfgMetas()}
+  else if(d.act==='drClose')drClose();
+  else if(d.act==='drSave')drSave();
+  else if(d.act==='drDel')drDel(t);
+  else if(d.act==='delMeta'||d.act==='delAtiv'){const k=d.act+d.id;if(!delArm.get(k)){delArm.set(k,1);t.classList.add('btn','warn');t.style.width='auto';t.textContent='Excluir?';setTimeout(()=>{delArm.delete(k);if(t.isConnected){t.className='ib';t.style.width='';t.innerHTML=ic('trash')}},3500);return}
+    delArm.delete(k);try{await S.db.doc((d.act==='delMeta'?'metas/':'atividades/')+d.id).delete();toast('Excluída.')}catch(err){toast('Não foi possível excluir ('+(err?.code||'erro')+').',1)}}
+  else if(d.act==='bSave')bSave();
+  else if(d.act==='bReset'){bDirty=false;render()}
+  else if(d.act==='rSave')rSave();
+  else if(d.act==='ghDown')ghDown();
+  else if(d.act==='ghCopy')ghCopy()});
+document.addEventListener('mouseover',e=>{const sq=e.target.closest('[data-sq]');if(!sq)return;const r=rows().find(x=>x.id===sq.dataset.sq);if(!r)return;
+  tipShow(e,`<h4>${esc(r.a?.nome||'Meta')}</h4><div class="as">${esc(empLbl(r))} · ${esc(r.setor)}</div><div class="r"><span>Prazo</span><b>${fd(r.prazo)}</b></div><div class="r"><span>Vale</span><b>${np(r.disp)} pts</b></div>${r.done?`<div class="r"><span>Concluída</span><b>${fd(r.fim)} · ${sg(r.ganho)}</b></div>`:r.hasEst?`<div class="r"><span>Previsão</span><b>${fd(r.est)}</b></div>`:''}<div class="r"><span>Situação</span><b>${esc(r.done||r.hasEst?(r.hasEst?'Previsão · ':'')+ST[r.st]:r.over?'Prazo vencido':r.soon?'Vence em breve':'Em aberto')}</b></div>`)});
+document.addEventListener('mousemove',e=>{if(e.target.closest('[data-sq]')&&$('tip').style.display==='block'){const t=$('tip');t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.min(e.clientY+14,innerHeight-t.offsetHeight-8)+'px'}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('[data-sq]'))tipHide()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(S.view!=='painel')location.hash='painel';setTimeout(()=>$('q')?.focus(),30)}if(e.key==='Escape'){$('modal').innerHTML='';drClose()}if(e.key==='Enter'&&e.target.classList?.contains('crow')){e.preventDefault();e.target.click()}});
+function copyTable(){const R=filtered(rows());const txt=['Prazo\tCódigo\tEmpreendimento\tAtividade\tSetor\tVale\tConcluída em\tPrevisão\tPontuação\tSituação',...R.map(r=>[fd(r.prazo),r.cod,r.emp,r.a?.nome||'',r.setor,np(r.disp),r.done?fd(r.fim):'',r.hasEst?fd(r.est):'',r.done?np(r.ganho):'',r.done||r.hasEst?(r.hasEst?'Previsão · ':'')+ST[r.st]:r.over?'Prazo vencido':'Em aberto'].join('\t'))].join('\n');
+  $('modal').innerHTML=`<div class="ov" data-close><div class="modal" role="dialog" aria-label="Copiar tabela"><h2>Copiar tabela</h2><p class="meta" style="font-size:13px">Cole no Excel ou numa planilha (separado por tabulação). Respeita os filtros de setor e empreendimento.</p><pre class="tsv" id="tsv">${esc(txt)}</pre><div class="acts"><button class="btn" data-close>Fechar</button><button class="btn pri" id="cp">${ic('copy')}Copiar</button></div></div></div>`;
+  $('cp').onclick=async ev=>{const b=ev.currentTarget;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado ✓'}catch(err){const r=document.createRange();r.selectNodeContents($('tsv'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selecionado — use Ctrl+C'}}}
+
+/* ---------- dados ---------- */
+applyTheme();route();setSync('conn','Conectando…');
+const loadT=setTimeout(()=>{if(!S.got.metas){setSync('warn','Sem resposta dos dados — tentando de novo');if(!S.metas.size)$('page').querySelector('.empty')&&($('page').innerHTML=`<div class="box empty">Não foi possível carregar as metas agora. A página tenta de novo sozinha.</div>`)}},10000);
+(async()=>{const cl=window.claude;if(!cl?.use){clearTimeout(loadT);setSync('warn','Abra a página no Claude para ver os dados');$('page').innerHTML=`<div class="box empty">Os dados das metas só carregam com a página aberta no Claude.</div>`;return}
+  try{const u=await cl.use('user');S.canEdit=!!(u&&await u.canEdit?.())}catch(e){S.canEdit=false}S.got.user=true;
+  $('role').innerHTML=S.canEdit?`${ic('lock')}<span>Editor</span>`:`${ic('eye')}<span>Leitura</span>`;if(location.hash==='#configuracoes'&&!S.canEdit)history.replaceState(null,'','#painel');route();
+  const db=await cl.use('db');if(!db){clearTimeout(loadT);setSync('warn','Entre na sua conta para ver os dados');$('page').innerHTML=`<div class="box empty">Entre na sua conta Claude da empresa para ver as metas.</div>`;return}S.db=db;
+  const ok=k=>snap=>{S.got[k]=S.got[k]||!snap.metadata?.fromCache;if(S.got.metas&&S.got.atividades){clearTimeout(loadT);setSync('on',window.__SNAP_LBL||'Atualizado')}refresh()};
+  const fail=k=>e=>{clearTimeout(loadT);setSync('warn','Falha ao ler '+k+' ('+(e?.code||'erro')+')')};
+  const col=(path,map,k)=>db.collection(path).onSnapshot(s=>{map.clear();s.docs.forEach(d=>map.set(d.id,{...d.data(),id:d.id}));ok(k)(s)},fail(k));
+  col('metas',S.metas,'metas');col('atividades',S.cat,'atividades');
+  db.collection('cfg').onSnapshot(s=>{S.cfg=null;S.bonAll={};s.docs.forEach(d=>{const x=d.data();if(d.id==='geral')S.cfg=x;else if(/^bonus-\d{4}$/.test(d.id))S.bonAll[d.id.slice(6)]=x});ok('cfg')(s)},fail('regras'));
+  if(S.canEdit)db.collection('priv').onSnapshot(s=>{S.privAll={};s.docs.forEach(d=>{if(/^bonus-\d{4}$/.test(d.id))S.privAll[d.id.slice(6)]=d.data()});refresh()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
