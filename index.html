@@ -35,6 +35,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media (max-width:1180px){.bkr{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.bkt1{grid-template-columns:1fr;gap:6px}.bkr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .back{margin-bottom:12px;height:32px;font-size:13px;text-decoration:none!important;display:inline-flex}
+.drw header,.drw footer{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -297,7 +298,7 @@ const C=()=>{const c=S.cfg||{};return{ano:S.ano||anoPad(),tol:Array.isArray(c.to
 
 /* ---------- regras da planilha ---------- */
 function ptsAt(m,date){const a=S.cat.get(m.ativ);const p=dn(m.prazo),d=dn(date);if(!a||p==null||d==null)return null;
-  const t=C().tol,dl=d-p,F=+a.completa||0,P=+a.parcial||0;return dl<=t[0]?F:dl<=t[1]?P:dl<=t[2]?0:dl<=t[3]?-P:-F}
+  const t=C().tol,dl=d-p,AF=+a.completa||0,AP=+a.parcial||0,vo=ovr(m.vale),F=vo??AF,P=vo==null?AP:(AF?AP*vo/AF:0);return dl<=t[0]?F:dl<=t[1]?P:dl<=t[2]?0:dl<=t[3]?-P:-F}
 function cls(dl){const t=C().tol;return dl<=t[0]?'ok':dl<=t[1]?'tol':dl<=t[2]?'fora':dl<=t[3]?'penp':'pent'}
 const empKey=m=>(m.cod||'')+'|'+(m.emp||'');
 const empLbl=m=>[m.cod,m.emp].filter(Boolean).join(' · ')||'Sem empreendimento';
@@ -396,7 +397,7 @@ function viewPainel(){const c=C(),all=rows(),R=filtered(all);
    ${k('Pontos obtidos',`${sg(got)} <small>de ${np(tot)}</small>`,tot?`${nf(got/tot*100,1)}% dos pontos disponíveis${pen?` · ${np(pen)} de penalidade`:''}`:'—',barG,'trophy')}
    ${k('Metas concluídas',`${done.length} <small>de ${R.length}</small>`,`${done.filter(r=>r.st==='ok').length} no prazo · ${done.filter(r=>r.st==='tol').length} na tolerância`,'','check')}
    ${k('Próximos 30 dias',`${soon.length} <small>${soon.length===1?'meta':'metas'}</small>`,soon.length?`${np(sum(soon,r=>r.disp))} ${sum(soon,r=>r.disp)===1?'ponto':'pontos'} em jogo`:nextR?`próxima: ${fd(nextR.prazo)} · ${esc(nextR.a?.nome||'')}`:'nenhuma meta a vencer','','calendar-days')}
-   ${k('Prazo vencido sem conclusão',`${over.length} <small>${over.length===1?'meta':'metas'}</small>`,over.length?`${np(sum(over,r=>r.disp))} pontos · ainda valem ${sg(sum(over,r=>Math.max(0,r.pot??0)))} se concluídas hoje`:'nenhuma em atraso','','triangle-alert')}
+   ${k('Prazo vencido sem conclusão',`${over.length} <small>${over.length===1?'meta':'metas'}</small>`,over.length?(()=>{const pos=sum(over,r=>Math.max(0,r.pot??0)),neg=sum(over,r=>Math.min(0,r.pot??0)),nn=over.filter(r=>(r.pot??0)<0).length;return`${np(sum(over,r=>r.disp))} pontos · `+(neg<0?`${pos>0?'ainda valem '+sg(pos)+'; ':''}<span class="neg">${nn===over.length?'todas':nn} descontaria${nn===1?'':'m'} ${sg(neg)}</span> se concluída${nn===1?'':'s'} hoje`:`ainda valem ${sg(pos)} se concluídas hoje`)})():'nenhuma em atraso','','triangle-alert')}
   </div>`;
   const bon=c.showBonus,b=B();
   h+=`<div class="grid2"><div class="box"><div class="h2">Pontuação acumulada em ${c.ano}</div>
@@ -744,11 +745,11 @@ function render(){const v=S.view;S.rAno=C().ano;renderNav();tipHide();const pg=$
 function route(){const h=location.hash.slice(1),prev=S.view;S.view=['painel','bonificacao','como','configuracoes'].includes(h)?h:'painel';if(S.view==='configuracoes'&&S.got.user&&!S.canEdit){S.view='painel';history.replaceState(null,'','#painel')}if(S.view==='como'&&prev&&prev!=='como')S.backTo=prev;$('app').classList.remove('open');render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 function refresh(){if(S.view==='configuracoes'&&(!$('cfgBody')||S.rAno!==C().ano)){render();return}if(S.view==='configuracoes'){if(S.ctab==='metas'||S.ctab==='ativ')patchCfg();else if(S.ctab==='bonus'){if(!bDirty&&!document.activeElement?.dataset?.b)render();else bPreview()}}
-  else{const a=document.activeElement;const qf=a&&a.id==='q';const pos=qf?a.selectionStart:0;render();if(qf){const n=$('q');n.focus();n.setSelectionRange(pos,pos)}}}
+  else{const a=document.activeElement;const qf=a&&a.id==='q';const pos=qf?a.selectionStart:0;render();if(qf){const n=$('q');if(n){n.focus();n.setSelectionRange(pos,pos)}}}}
 
 /* ---------- eventos ---------- */
 let qT;
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;clearTimeout(qT);qT=setTimeout(()=>{const p=t.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(p,p)},180)}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;clearTimeout(qT);qT=setTimeout(()=>{const p=t.selectionStart;render();const n=$('q');if(n){n.focus();n.setSelectionRange(p,p)}},180)}
   else if(t.id==='cq'){S.cq=t.value;clearTimeout(qT);qT=setTimeout(refreshList,150)}
   else if(t.closest&&t.closest('#drw'))drPrev()
   else if(t.dataset.b){bDirty=true;const d=$('bDirty');if(d)d.textContent='alterações não publicadas';readBForm();bPreview()}});
